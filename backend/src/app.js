@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 const authRoutes = require('./routes/auth.routes');
+const cycleRoutes = require('./routes/cycle.routes');
+const logRoutes = require('./routes/log.routes');
 
 const app = express();
 
@@ -21,7 +23,9 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Authentication routes
+// Route registration
 app.use('/api/auth', authRoutes);
+app.use('/api/cycles', cycleRoutes);
+app.use('/api/logs', logRoutes);
 
 module.exports = app;
