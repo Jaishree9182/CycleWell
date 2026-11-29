@@ -2,6 +2,16 @@ const API_BASE_URL =
   (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_API_URL) ||
   'http://localhost:5001';
 
+export const TOKEN_KEY = 'cyclewell_auth_token';
+
+/**
+ * Get stored JWT auth token from localStorage
+ * @returns {string|null}
+ */
+export function getStoredToken() {
+  return localStorage.getItem(TOKEN_KEY) || null;
+}
+
 /**
  * Check backend health status
  * @returns {Promise<{ status: string, service?: string, timestamp?: string }>}
@@ -42,6 +52,28 @@ async function handleResponse(response) {
 
   return data;
 }
+
+/**
+ * Helper to build auth headers
+ * @param {string} [token]
+ * @returns {HeadersInit}
+ */
+function getAuthHeaders(token) {
+  const authToken = token || getStoredToken();
+  const headers = {
+    'Content-Type': 'application/json',
+  };
+
+  if (authToken) {
+    headers.Authorization = `Bearer ${authToken}`;
+  }
+
+  return headers;
+}
+
+/* ==========================================================================
+   AUTHENTICATION API METHODS
+   ========================================================================== */
 
 /**
  * Register a new user
@@ -95,20 +127,177 @@ export async function loginUser({ email, password }) {
 
 /**
  * Get current user profile using JWT token
- * @param {string} token
+ * @param {string} [token]
  * @returns {Promise<{ status: string, data: { user: object } }>}
  */
 export async function getCurrentUser(token) {
-  if (!token) {
-    throw new Error('No authentication token provided');
-  }
-
   const response = await fetch(`${API_BASE_URL}/api/auth/me`, {
     method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-    },
+    headers: getAuthHeaders(token),
+  });
+
+  return handleResponse(response);
+}
+
+/* ==========================================================================
+   CYCLE API METHODS (/api/cycles)
+   ========================================================================== */
+
+/**
+ * Create a new menstrual cycle
+ * @param {{ startDate: string|Date, periodEndDate?: string|Date, isOngoing?: boolean, notes?: string }} cycleData
+ * @param {string} [token]
+ * @returns {Promise<{ status: string, data: { cycle: object } }>}
+ */
+export async function createCycle(cycleData, token) {
+  const response = await fetch(`${API_BASE_URL}/api/cycles`, {
+    method: 'POST',
+    headers: getAuthHeaders(token),
+    body: JSON.stringify(cycleData),
+  });
+
+  return handleResponse(response);
+}
+
+/**
+ * Retrieve cycles with optional pagination
+ * @param {{ page?: number, limit?: number }} [params]
+ * @param {string} [token]
+ * @returns {Promise<{ status: string, results: number, pagination: object, data: { cycles: Array } }>}
+ */
+export async function getCycles(params = {}, token) {
+  const query = new URLSearchParams();
+  if (params.page !== undefined) query.set('page', params.page);
+  if (params.limit !== undefined) query.set('limit', params.limit);
+
+  const queryString = query.toString();
+  const url = `${API_BASE_URL}/api/cycles${queryString ? `?${queryString}` : ''}`;
+
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: getAuthHeaders(token),
+  });
+
+  return handleResponse(response);
+}
+
+/**
+ * Update an existing cycle by ID
+ * @param {string} id
+ * @param {{ startDate?: string|Date, periodEndDate?: string|Date, endDate?: string|Date, isOngoing?: boolean, notes?: string }} updates
+ * @param {string} [token]
+ * @returns {Promise<{ status: string, data: { cycle: object } }>}
+ */
+export async function updateCycle(id, updates, token) {
+  if (!id) {
+    throw new Error('Cycle ID is required for update');
+  }
+
+  const response = await fetch(`${API_BASE_URL}/api/cycles/${id}`, {
+    method: 'PUT',
+    headers: getAuthHeaders(token),
+    body: JSON.stringify(updates),
+  });
+
+  return handleResponse(response);
+}
+
+/**
+ * Delete a cycle by ID
+ * @param {string} id
+ * @param {string} [token]
+ * @returns {Promise<{ status: string, message: string }>}
+ */
+export async function deleteCycle(id, token) {
+  if (!id) {
+    throw new Error('Cycle ID is required for deletion');
+  }
+
+  const response = await fetch(`${API_BASE_URL}/api/cycles/${id}`, {
+    method: 'DELETE',
+    headers: getAuthHeaders(token),
+  });
+
+  return handleResponse(response);
+}
+
+/* ==========================================================================
+   DAILY LOG API METHODS (/api/logs)
+   ========================================================================== */
+
+/**
+ * Create or upsert a daily log
+ * @param {{ date: string|Date, flow?: string, symptoms?: string[], mood?: string, notes?: string, cycleId?: string }} logData
+ * @param {string} [token]
+ * @returns {Promise<{ status: string, data: { dailyLog: object } }>}
+ */
+export async function upsertDailyLog(logData, token) {
+  const response = await fetch(`${API_BASE_URL}/api/logs`, {
+    method: 'POST',
+    headers: getAuthHeaders(token),
+    body: JSON.stringify(logData),
+  });
+
+  return handleResponse(response);
+}
+
+/**
+ * Retrieve daily logs within a specified date range
+ * @param {{ startDate: string, endDate: string }} range
+ * @param {string} [token]
+ * @returns {Promise<{ status: string, results: number, data: { dailyLogs: Array } }>}
+ */
+export async function getDailyLogs({ startDate, endDate }, token) {
+  if (!startDate || !endDate) {
+    throw new Error('startDate and endDate are required to fetch daily logs');
+  }
+
+  const query = new URLSearchParams({ startDate, endDate });
+  const url = `${API_BASE_URL}/api/logs?${query.toString()}`;
+
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: getAuthHeaders(token),
+  });
+
+  return handleResponse(response);
+}
+
+/**
+ * Update a daily log by ID
+ * @param {string} id
+ * @param {{ flow?: string, symptoms?: string[], mood?: string, notes?: string }} updates
+ * @param {string} [token]
+ * @returns {Promise<{ status: string, data: { dailyLog: object } }>}
+ */
+export async function updateDailyLog(id, updates, token) {
+  if (!id) {
+    throw new Error('Daily log ID is required for update');
+  }
+
+  const response = await fetch(`${API_BASE_URL}/api/logs/${id}`, {
+    method: 'PUT',
+    headers: getAuthHeaders(token),
+    body: JSON.stringify(updates),
+  });
+
+  return handleResponse(response);
+}
+
+/**
+ * Delete a daily log by ID
+ * @param {string} id
+ * @param {string} [token]
+ * @returns {Promise<{ status: string, message: string }>}
+ */
+export async function deleteDailyLog(id, token) {
+  if (!id) {
+    throw new Error('Daily log ID is required for deletion');
+  }
+
+  const response = await fetch(`${API_BASE_URL}/api/logs/${id}`, {
+    method: 'DELETE',
+    headers: getAuthHeaders(token),
   });
 
   return handleResponse(response);
