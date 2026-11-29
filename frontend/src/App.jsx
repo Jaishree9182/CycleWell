@@ -1,20 +1,65 @@
 import React, { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import ProtectedRoute from './routes/ProtectedRoute';
+import Login from './pages/Login';
+import Register from './pages/Register';
 import { getHealthStatus } from './services/api';
 
-function App() {
-  const [backendStatus, setBackendStatus] = useState('loading'); // 'loading' | 'connected' | 'unavailable'
+/**
+ * Adapter wrapper for Shreya's Login page
+ */
+function LoginPageWrapper() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleLoginSubmit = async (credentials) => {
+    await login(credentials);
+    const destination = location.state?.from?.pathname || '/dashboard';
+    navigate(destination, { replace: true });
+  };
+
+  const handleNavigate = (path) => {
+    navigate(path);
+  };
+
+  return <Login onSubmit={handleLoginSubmit} onNavigate={handleNavigate} />;
+}
+
+/**
+ * Adapter wrapper for Shreya's Register page
+ */
+function RegisterPageWrapper() {
+  const { register } = useAuth();
+  const navigate = useNavigate();
+
+  const handleRegisterSubmit = async (userData) => {
+    await register(userData);
+    navigate('/dashboard', { replace: true });
+  };
+
+  const handleNavigate = (path) => {
+    navigate(path);
+  };
+
+  return <Register onSubmit={handleRegisterSubmit} onNavigate={handleNavigate} />;
+}
+
+/**
+ * Temporary Dashboard placeholder for authenticated users
+ * (Shreya will provide Dashboard.jsx in CW-03)
+ */
+function DashboardPlaceholder() {
+  const { user, logout } = useAuth();
+  const [backendStatus, setBackendStatus] = useState('loading');
 
   useEffect(() => {
     let isMounted = true;
-
     getHealthStatus()
       .then((data) => {
         if (isMounted) {
-          if (data && data.status === 'ok') {
-            setBackendStatus('connected');
-          } else {
-            setBackendStatus('unavailable');
-          }
+          setBackendStatus(data?.status === 'ok' ? 'connected' : 'unavailable');
         }
       })
       .catch(() => {
@@ -30,35 +75,121 @@ function App() {
 
   return (
     <div className="welcome-container">
-      <div className="welcome-card">
-        <h1 className="welcome-title">CycleWell</h1>
+      <div className="welcome-card" style={{ maxWidth: '520px' }}>
+        <h1 className="welcome-title">CycleWell Dashboard</h1>
         <p className="welcome-subtitle">
-          Personal wellness and cycle tracking designed for your everyday health.
+          Welcome back, <strong>{user?.name || 'User'}</strong>!
         </p>
 
-        {backendStatus === 'loading' && (
-          <div className="status-badge loading">
-            <span className="status-dot"></span>
-            Checking backend connection...
-          </div>
-        )}
+        <div style={{ margin: '1.25rem 0', textAlign: 'left', background: '#faf7f8', padding: '1rem', borderRadius: '0.5rem', fontSize: '0.9rem' }}>
+          <div><strong>Email:</strong> {user?.email}</div>
+          {user?.cycleSettings && (
+            <div style={{ marginTop: '0.5rem' }}>
+              <strong>Cycle Settings:</strong> {user.cycleSettings.averageCycleLength} days cycle / {user.cycleSettings.averagePeriodLength} days period
+            </div>
+          )}
+        </div>
 
-        {backendStatus === 'connected' && (
-          <div className="status-badge connected">
-            <span className="status-dot"></span>
-            Backend connected
-          </div>
-        )}
+        <div style={{ marginBottom: '1.5rem' }}>
+          {backendStatus === 'loading' && (
+            <div className="status-badge loading">
+              <span className="status-dot"></span>
+              Checking backend connection...
+            </div>
+          )}
+          {backendStatus === 'connected' && (
+            <div className="status-badge connected">
+              <span className="status-dot"></span>
+              Backend connected
+            </div>
+          )}
+          {backendStatus === 'unavailable' && (
+            <div className="status-badge unavailable">
+              <span className="status-dot"></span>
+              Backend unavailable
+            </div>
+          )}
+        </div>
 
-        {backendStatus === 'unavailable' && (
-          <div className="status-badge unavailable">
-            <span className="status-dot"></span>
-            Backend unavailable
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={logout}
+          style={{
+            backgroundColor: '#d84a75',
+            color: '#ffffff',
+            border: 'none',
+            borderRadius: '0.5rem',
+            padding: '0.65rem 1.5rem',
+            fontWeight: 600,
+            cursor: 'pointer',
+            fontSize: '0.95rem',
+          }}
+        >
+          Sign Out
+        </button>
       </div>
     </div>
   );
 }
 
-export default App;
+/**
+ * Root Router Component
+ */
+function AppRoutes() {
+  const { isAuthenticated, loading } = useAuth();
+
+  return (
+    <Routes>
+      {/* Public Auth Routes */}
+      <Route
+        path="/login"
+        element={
+          !loading && isAuthenticated ? <Navigate to="/dashboard" replace /> : <LoginPageWrapper />
+        }
+      />
+      <Route
+        path="/register"
+        element={
+          !loading && isAuthenticated ? <Navigate to="/dashboard" replace /> : <RegisterPageWrapper />
+        }
+      />
+
+      {/* Protected Routes */}
+      <Route element={<ProtectedRoute />}>
+        <Route path="/dashboard" element={<DashboardPlaceholder />} />
+      </Route>
+
+      {/* Root Redirection */}
+      <Route
+        path="/"
+        element={
+          loading ? (
+            <div className="welcome-container">
+              <div className="status-badge loading">
+                <span className="status-dot"></span>
+                Loading...
+              </div>
+            </div>
+          ) : isAuthenticated ? (
+            <Navigate to="/dashboard" replace />
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />
+
+      {/* Catch-all fallback */}
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
+    </BrowserRouter>
+  );
+}
