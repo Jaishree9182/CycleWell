@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation, Link } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { CycleProvider } from './context/CycleContext';
 import { DailyLogProvider } from './context/DailyLogContext';
 import ProtectedRoute from './routes/ProtectedRoute';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Cycles from './pages/Cycles';
+import DailyLog from './pages/DailyLog';
 import { getHealthStatus } from './services/api';
 
 /**
@@ -77,13 +79,47 @@ function DashboardPlaceholder() {
 
   return (
     <div className="welcome-container">
-      <div className="welcome-card" style={{ maxWidth: '520px' }}>
+      <div className="welcome-card" style={{ maxWidth: '540px' }}>
         <h1 className="welcome-title">CycleWell Dashboard</h1>
         <p className="welcome-subtitle">
           Welcome back, <strong>{user?.name || 'User'}</strong>!
         </p>
 
-        <div style={{ margin: '1.25rem 0', textAlign: 'left', background: '#faf7f8', padding: '1rem', borderRadius: '0.5rem', fontSize: '0.9rem' }}>
+        {/* Feature Navigation shortcuts */}
+        <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', margin: '1.25rem 0' }}>
+          <Link
+            to="/cycles"
+            style={{
+              padding: '0.65rem 1.25rem',
+              backgroundColor: '#fdf2f6',
+              color: '#d84a75',
+              border: '1px solid #f7d6e1',
+              borderRadius: '0.5rem',
+              fontWeight: 600,
+              textDecoration: 'none',
+              fontSize: '0.95rem',
+            }}
+          >
+            Track Cycles →
+          </Link>
+          <Link
+            to="/daily-log"
+            style={{
+              padding: '0.65rem 1.25rem',
+              backgroundColor: '#fdf2f6',
+              color: '#d84a75',
+              border: '1px solid #f7d6e1',
+              borderRadius: '0.5rem',
+              fontWeight: 600,
+              textDecoration: 'none',
+              fontSize: '0.95rem',
+            }}
+          >
+            Daily Check-In →
+          </Link>
+        </div>
+
+        <div style={{ margin: '1rem 0', textAlign: 'left', background: '#faf7f8', padding: '1rem', borderRadius: '0.5rem', fontSize: '0.9rem' }}>
           <div><strong>Email:</strong> {user?.email}</div>
           {user?.cycleSettings && (
             <div style={{ marginTop: '0.5rem' }}>
@@ -159,6 +195,8 @@ function AppRoutes() {
       {/* Protected Routes */}
       <Route element={<ProtectedRoute />}>
         <Route path="/dashboard" element={<DashboardPlaceholder />} />
+        <Route path="/cycles" element={<Cycles />} />
+        <Route path="/daily-log" element={<DailyLog />} />
       </Route>
 
       {/* Root Redirection */}
