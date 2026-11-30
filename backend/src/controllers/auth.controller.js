@@ -74,6 +74,10 @@ const register = async (req, res) => {
       name: user.name,
       email: user.email,
       cycleSettings: user.cycleSettings,
+      healthPreferences: user.healthPreferences || {
+        conditions: [],
+        preferenceStatus: 'NOT_SET',
+      },
       createdAt: user.createdAt,
       updatedAt: user.updatedAt,
     };
@@ -148,6 +152,10 @@ const login = async (req, res) => {
       name: user.name,
       email: user.email,
       cycleSettings: user.cycleSettings,
+      healthPreferences: user.healthPreferences || {
+        conditions: [],
+        preferenceStatus: 'NOT_SET',
+      },
       createdAt: user.createdAt,
       updatedAt: user.updatedAt,
     };

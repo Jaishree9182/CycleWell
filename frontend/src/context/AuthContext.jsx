@@ -111,6 +111,23 @@ export function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
+  /**
+   * Refresh authenticated user profile (e.g. after updating preferences)
+   */
+  const refreshUser = useCallback(async () => {
+    if (!token) return null;
+    try {
+      const response = await getCurrentUser(token);
+      if (response?.data?.user) {
+        setUser(response.data.user);
+        return response.data.user;
+      }
+      return null;
+    } catch (error) {
+      return null;
+    }
+  }, [token]);
+
   const value = {
     user,
     token,
@@ -119,6 +136,7 @@ export function AuthProvider({ children }) {
     login,
     register,
     logout,
+    refreshUser,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

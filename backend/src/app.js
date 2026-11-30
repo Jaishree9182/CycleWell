@@ -4,6 +4,7 @@ const authRoutes = require('./routes/auth.routes');
 const cycleRoutes = require('./routes/cycle.routes');
 const logRoutes = require('./routes/log.routes');
 const scoreRoutes = require('./routes/score.routes');
+const conditionRoutes = require('./routes/conditions.routes');
 
 const app = express();
 
@@ -29,5 +30,6 @@ app.use('/api/auth', authRoutes);
 app.use('/api/cycles', cycleRoutes);
 app.use('/api/logs', logRoutes);
 app.use('/api/score', scoreRoutes);
+app.use('/api/conditions', conditionRoutes);
 
 module.exports = app;

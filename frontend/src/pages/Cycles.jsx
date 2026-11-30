@@ -123,6 +123,7 @@ export default function Cycles() {
             <Link to="/dashboard" className="nav-link">Dashboard</Link>
             <Link to="/cycles" className="nav-link active">Cycles</Link>
             <Link to="/daily-log" className="nav-link">Daily Log</Link>
+            <Link to="/conditions" className="nav-link">Health</Link>
           </nav>
         </header>
 

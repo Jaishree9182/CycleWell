@@ -116,6 +116,9 @@ export default function Dashboard() {
             <Link to="/daily-log" className="dashboard-nav-link">
               Daily Log
             </Link>
+            <Link to="/conditions" className="dashboard-nav-link">
+              Health Preferences
+            </Link>
             <button
               type="button"
               className="dashboard-signout-btn"
@@ -143,6 +146,9 @@ export default function Dashboard() {
             </Link>
             <Link to="/cycles" className="dashboard-action-secondary">
               Manage Cycles
+            </Link>
+            <Link to="/conditions" className="dashboard-action-secondary">
+              Health Preferences
             </Link>
           </div>
         </section>
@@ -303,6 +309,70 @@ export default function Dashboard() {
                   </span>
                 </div>
               </div>
+            </div>
+          )}
+        </section>
+
+        {/* Health Preferences Overview Section */}
+        <section className="dashboard-card" aria-labelledby="conditions-card-title">
+          <div className="dashboard-card-header">
+            <h2 id="conditions-card-title" className="dashboard-section-title">
+              Health Preferences
+            </h2>
+            <Link to="/conditions" className="dashboard-action-link" style={{ fontSize: '0.85rem', fontWeight: 600, color: '#d84a75', textDecoration: 'none' }}>
+              Edit Preferences →
+            </Link>
+          </div>
+
+          {user?.healthPreferences?.preferenceStatus === 'SELECTED' &&
+          Array.isArray(user.healthPreferences.conditions) &&
+          user.healthPreferences.conditions.length > 0 ? (
+            <div>
+              <p style={{ fontSize: '0.9rem', color: '#6b5a64', margin: '0 0 0.75rem 0' }}>
+                Self-reported patterns:
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                {user.healthPreferences.conditions.map((c) => {
+                  const labels = {
+                    PCOS: 'PCOS',
+                    IRREGULAR_CYCLES: 'Irregular cycles',
+                    SEVERE_PMS: 'Severe PMS',
+                  };
+                  return (
+                    <span
+                      key={c}
+                      style={{
+                        padding: '0.35rem 0.85rem',
+                        backgroundColor: '#fdf2f6',
+                        border: '1px solid #f8c8d8',
+                        borderRadius: '9999px',
+                        fontSize: '0.85rem',
+                        fontWeight: 600,
+                        color: '#d84a75',
+                      }}
+                    >
+                      {labels[c] || c}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          ) : user?.healthPreferences?.preferenceStatus === 'NONE' ? (
+            <p style={{ fontSize: '0.9rem', color: '#6b5a64', margin: 0 }}>
+              Recorded: <em>None of these conditions</em>
+            </p>
+          ) : user?.healthPreferences?.preferenceStatus === 'PREFER_NOT_TO_SAY' ? (
+            <p style={{ fontSize: '0.9rem', color: '#6b5a64', margin: 0 }}>
+              Recorded: <em>Prefer not to say</em>
+            </p>
+          ) : (
+            <div>
+              <p style={{ fontSize: '0.9rem', color: '#6b5a64', margin: '0 0 0.75rem 0' }}>
+                You have not set self-reported health preferences yet.
+              </p>
+              <Link to="/conditions" className="dashboard-action-secondary" style={{ display: 'inline-block' }}>
+                Set Health Preferences
+              </Link>
             </div>
           )}
         </section>

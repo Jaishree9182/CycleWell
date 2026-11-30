@@ -206,6 +206,7 @@ export default function DailyLog() {
             <Link to="/dashboard" className="nav-link">Dashboard</Link>
             <Link to="/cycles" className="nav-link">Cycles</Link>
             <Link to="/daily-log" className="nav-link active">Daily Log</Link>
+            <Link to="/conditions" className="nav-link">Health</Link>
           </nav>
         </header>
 
