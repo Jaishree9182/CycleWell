@@ -1,9 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCycles } from '../context/CycleContext';
 import { useDailyLogs } from '../context/DailyLogContext';
-import { getBodyLiteracyScore } from '../services/api';
+import { useScore } from '../context/ScoreContext';
 import '../styles/Dashboard.css';
 
 function formatDate(dateValue) {
@@ -55,37 +55,17 @@ export default function Dashboard() {
     error: logsError,
     fetchLogsByRange,
   } = useDailyLogs();
+  const {
+    scoreData,
+    loading: scoreLoading,
+    error: scoreError,
+    refreshScore,
+  } = useScore();
 
-  const [scoreData, setScoreData] = useState(null);
-  const [scoreLoading, setScoreLoading] = useState(true);
-  const [scoreError, setScoreError] = useState(null);
-
+  // Load score on mount or when token changes
   useEffect(() => {
-    let isMounted = true;
-    setScoreLoading(true);
-    setScoreError(null);
-
-    getBodyLiteracyScore(token)
-      .then((res) => {
-        if (isMounted) {
-          setScoreData(res?.data || null);
-        }
-      })
-      .catch((err) => {
-        if (isMounted) {
-          setScoreError(err.message || 'Failed to load Body Literacy Score');
-        }
-      })
-      .finally(() => {
-        if (isMounted) {
-          setScoreLoading(false);
-        }
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [token, activeCycle, logs]);
+    refreshScore();
+  }, [refreshScore]);
 
   useEffect(() => {
     const end = new Date();
