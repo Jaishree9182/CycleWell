@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCycles } from '../context/CycleContext';
+import { useScore } from '../context/ScoreContext';
 import '../styles/Cycles.css';
 
 export default function Cycles() {
@@ -13,6 +14,7 @@ export default function Cycles() {
     updateCycle,
     deleteCycle,
   } = useCycles();
+  const { refreshScore } = useScore();
 
   // Form state
   const [startDate, setStartDate] = useState('');
@@ -74,6 +76,7 @@ export default function Cycles() {
         });
         setFormSuccess('Cycle updated successfully.');
         cancelEdit();
+        refreshScore({ force: true }).catch(() => {});
       } else {
         await createCycle({
           startDate,
@@ -86,6 +89,7 @@ export default function Cycles() {
         setPeriodEndDate('');
         setNotes('');
         setIsOngoing(true);
+        refreshScore({ force: true }).catch(() => {});
       }
     } catch (err) {
       setFormError(err.message || 'Failed to save cycle.');
@@ -100,6 +104,7 @@ export default function Cycles() {
       try {
         await deleteCycle(id);
         setFormSuccess('Cycle deleted successfully.');
+        refreshScore({ force: true }).catch(() => {});
       } catch (err) {
         setFormError(err.message || 'Failed to delete cycle.');
       }

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useDailyLogs } from '../context/DailyLogContext';
+import { useScore } from '../context/ScoreContext';
 import '../styles/Cycles.css';
 import '../styles/DailyLog.css';
 
@@ -39,6 +40,7 @@ export default function DailyLog() {
     updateDailyLog,
     deleteDailyLog,
   } = useDailyLogs();
+  const { refreshScore } = useScore();
 
   // Form State
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
@@ -147,6 +149,7 @@ export default function DailyLog() {
         });
         setFormSuccess('Daily log updated successfully.');
         cancelEdit();
+        refreshScore({ force: true }).catch(() => {});
       } else {
         await upsertDailyLog({
           date,
@@ -157,6 +160,7 @@ export default function DailyLog() {
           notes: notes.trim() || null,
         });
         setFormSuccess('Daily log recorded successfully.');
+        refreshScore({ force: true }).catch(() => {});
       }
     } catch (err) {
       setFormError(err.message || 'Failed to save daily log.');
@@ -171,6 +175,7 @@ export default function DailyLog() {
       try {
         await deleteDailyLog(id);
         setFormSuccess('Daily log entry deleted.');
+        refreshScore({ force: true }).catch(() => {});
       } catch (err) {
         setFormError(err.message || 'Failed to delete daily log.');
       }

@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { CycleProvider } from './context/CycleContext';
 import { DailyLogProvider } from './context/DailyLogContext';
+import { ScoreProvider } from './context/ScoreContext';
 import ProtectedRoute from './routes/ProtectedRoute';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -110,7 +111,9 @@ export default function App() {
       <AuthProvider>
         <CycleProvider>
           <DailyLogProvider>
-            <AppRoutes />
+            <ScoreProvider>
+              <AppRoutes />
+            </ScoreProvider>
           </DailyLogProvider>
         </CycleProvider>
       </AuthProvider>
