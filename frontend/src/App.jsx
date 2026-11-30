@@ -11,6 +11,7 @@ import Dashboard from './pages/Dashboard';
 import Cycles from './pages/Cycles';
 import DailyLog from './pages/DailyLog';
 import ConditionMode from './pages/ConditionMode';
+import DoctorReports from './pages/DoctorReports';
 
 /**
  * Adapter wrapper for Shreya's Login page
@@ -80,6 +81,7 @@ function AppRoutes() {
         <Route path="/cycles" element={<Cycles />} />
         <Route path="/daily-log" element={<DailyLog />} />
         <Route path="/conditions" element={<ConditionMode />} />
+        <Route path="/doctor-reports" element={<DoctorReports />} />
       </Route>
 
       {/* Root Redirection */}
