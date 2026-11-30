@@ -1,9 +1,11 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCycles } from '../context/CycleContext';
 import { useDailyLogs } from '../context/DailyLogContext';
 import { useScore } from '../context/ScoreContext';
+import { getLifestyleGuidance } from '../services/api';
+import LifestyleGuidance from '../components/LifestyleGuidance';
 import '../styles/Dashboard.css';
 
 function formatDate(dateValue) {
@@ -61,6 +63,34 @@ export default function Dashboard() {
     error: scoreError,
     refreshScore,
   } = useScore();
+
+  const [guidance, setGuidance] = useState(null);
+  const [guidanceLoading, setGuidanceLoading] = useState(false);
+  const [guidanceError, setGuidanceError] = useState(null);
+
+  const fetchGuidance = useCallback(async () => {
+    if (!token) {
+      setGuidance(null);
+      setGuidanceError(null);
+      setGuidanceLoading(false);
+      return;
+    }
+
+    setGuidanceLoading(true);
+    setGuidanceError(null);
+    try {
+      const response = await getLifestyleGuidance(token);
+      setGuidance(response?.data || null);
+    } catch (err) {
+      setGuidanceError(err.message || 'Unable to load lifestyle guidance.');
+    } finally {
+      setGuidanceLoading(false);
+    }
+  }, [token]);
+
+  useEffect(() => {
+    fetchGuidance();
+  }, [fetchGuidance, activeCycle?._id, logs.length, user?.healthPreferences?.updatedAt]);
 
   // Load score on mount or when token changes
   useEffect(() => {
@@ -434,6 +464,13 @@ export default function Dashboard() {
             </div>
           )}
         </section>
+
+        <LifestyleGuidance
+          guidance={guidance}
+          loading={guidanceLoading}
+          error={guidanceError}
+          onRetry={fetchGuidance}
+        />
 
         <section className="dashboard-card" aria-labelledby="recent-logs-title">
           <div className="dashboard-card-header">
