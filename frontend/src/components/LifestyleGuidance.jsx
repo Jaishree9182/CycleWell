@@ -24,6 +24,8 @@ export default function LifestyleGuidance({
   const foodList = Array.isArray(foodRecommendations?.foods)
     ? foodRecommendations.foods
     : [];
+  const seedCycling = guidance?.seedCyclingGuidance || null;
+  const seedList = Array.isArray(seedCycling?.seeds) ? seedCycling.seeds : [];
   const disclaimer = guidance?.disclaimer;
 
   return (
@@ -122,6 +124,49 @@ export default function LifestyleGuidance({
                 <p className="guidance-food-detail">
                   <strong>Simple meal idea:</strong> {foodRecommendations.mealIdea}
                 </p>
+              )}
+            </div>
+          )}
+
+          {seedCycling && (
+            <div className="guidance-seed-section">
+              <div className="guidance-seed-header">
+                <h3 className="guidance-subheading">
+                  {seedCycling.title || 'Seed Cycling Education'}
+                </h3>
+                {seedCycling.phaseAssociation && (
+                  <span className="guidance-seed-badge">
+                    {seedCycling.phaseAssociation}
+                  </span>
+                )}
+              </div>
+
+              {seedCycling.traditionalContext && (
+                <p className="guidance-food-detail">{seedCycling.traditionalContext}</p>
+              )}
+
+              {seedList.length > 0 && (
+                <div className="guidance-seed-grid">
+                  {seedList.map((seed) => (
+                    <div key={seed.name} className="guidance-seed-card">
+                      <h4 className="guidance-seed-name">{seed.name}</h4>
+                      {seed.foodUses && (
+                        <p className="guidance-food-detail">
+                          <strong>Food uses:</strong> {seed.foodUses}
+                        </p>
+                      )}
+                      {seed.nutritionalInfo && (
+                        <p className="guidance-food-detail">
+                          <strong>Nutrition:</strong> {seed.nutritionalInfo}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {seedCycling.evidenceAndSafetyNote && (
+                <p className="guidance-seed-safety">{seedCycling.evidenceAndSafetyNote}</p>
               )}
             </div>
           )}

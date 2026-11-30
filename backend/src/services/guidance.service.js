@@ -203,6 +203,73 @@ const FOOD_RECOMMENDATIONS_MAP = {
   },
 };
 
+const SEED_CYCLING_EVIDENCE_NOTE =
+  'Scientific evidence supporting seed cycling for hormone regulation or menstrual-condition treatment is limited. Seeds can be enjoyed as ordinary, nourishing foods if suitable for you. Avoid any seeds if you have seed allergies or specific dietary restrictions.';
+
+const FOLLICULAR_SEED_ENTRY = {
+  title: 'Seed Cycling Education (Traditional Practice)',
+  phaseAssociation: 'Follicular Phase (Traditional Approach)',
+  seeds: [
+    {
+      name: 'Flaxseeds (Alsi)',
+      foodUses: 'Sprinkle ground flaxseeds onto oatmeal, curd (dahi), smoothies, or roti dough.',
+      nutritionalInfo: 'Provides dietary fiber, plant-based omega-3 fats, and lignans.',
+    },
+    {
+      name: 'Pumpkin Seeds (Kaddu ke Beej)',
+      foodUses: 'Enjoy lightly roasted as a snack or toss onto salads, poha, or soups.',
+      nutritionalInfo: 'Contains plant protein, magnesium, zinc, and healthy unsaturated fats.',
+    },
+  ],
+  traditionalContext:
+    'In traditional wellness approaches, flaxseeds and pumpkin seeds are often paired with the first half of the cycle. This is a traditional food practice rather than a proven hormonal treatment.',
+  evidenceAndSafetyNote: SEED_CYCLING_EVIDENCE_NOTE,
+};
+
+const LUTEAL_SEED_ENTRY = {
+  title: 'Seed Cycling Education (Traditional Practice)',
+  phaseAssociation: 'Luteal Phase (Traditional Approach)',
+  seeds: [
+    {
+      name: 'Sesame Seeds (Til)',
+      foodUses: 'Add toasted sesame seeds to stir-fries, chutneys, salads, or warm vegetable dishes.',
+      nutritionalInfo: 'Provides calcium, iron, dietary fiber, and healthy fats.',
+    },
+    {
+      name: 'Sunflower Seeds',
+      foodUses: 'Mix into trail mixes, porridge, yogurt bowls, or roasted vegetable toppings.',
+      nutritionalInfo: 'Offers vitamin E, selenium, plant protein, and unsaturated fats.',
+    },
+  ],
+  traditionalContext:
+    'In traditional wellness approaches, sesame seeds and sunflower seeds are often paired with the second half of the cycle. This is a traditional food practice rather than a proven hormonal treatment.',
+  evidenceAndSafetyNote: SEED_CYCLING_EVIDENCE_NOTE,
+};
+
+const GENERAL_SEED_ENTRY = {
+  title: 'Seed Cycling Education (Traditional Practice)',
+  phaseAssociation: 'Cycle-Day Independent Overview',
+  seeds: [
+    {
+      name: 'Flaxseeds, Pumpkin, Sesame & Sunflower Seeds',
+      foodUses: 'Include a variety of everyday seeds in porridge, curd, salads, chutneys, or snacks.',
+      nutritionalInfo: 'Everyday seeds offer fiber, plant protein, minerals, and healthy fats.',
+    },
+  ],
+  traditionalContext:
+    'Seed cycling is a traditional wellness practice that pairs different seeds with cycle phases. Because your guidance is currently cycle-day independent, seeds are not assigned to an estimated phase.',
+  evidenceAndSafetyNote: SEED_CYCLING_EVIDENCE_NOTE,
+};
+
+const SEED_CYCLING_GUIDANCE_MAP = {
+  menstrual: GENERAL_SEED_ENTRY,
+  follicular: FOLLICULAR_SEED_ENTRY,
+  ovulatory_window: GENERAL_SEED_ENTRY,
+  luteal: LUTEAL_SEED_ENTRY,
+  general_wellness: GENERAL_SEED_ENTRY,
+  extended_cycle: GENERAL_SEED_ENTRY,
+};
+
 const SYMPTOM_SUGGESTIONS_MAP = {
   cramps: {
     symptom: 'cramps',
@@ -455,6 +522,7 @@ async function generateLifestyleGuidance({ userId, currentDate = new Date(), moc
 
   const template = PHASE_GUIDANCE_MAP[phaseKey] || PHASE_GUIDANCE_MAP.general_wellness;
   const foodTemplate = FOOD_RECOMMENDATIONS_MAP[phaseKey] || FOOD_RECOMMENDATIONS_MAP.general_wellness;
+  const seedTemplate = SEED_CYCLING_GUIDANCE_MAP[phaseKey] || SEED_CYCLING_GUIDANCE_MAP.general_wellness;
   const focusAreas = { ...template.focusAreas };
 
   if (preferences.conditions.includes('SEVERE_PMS')) {
@@ -477,6 +545,10 @@ async function generateLifestyleGuidance({ userId, currentDate = new Date(), moc
     foodRecommendations: {
       ...foodTemplate,
       foods: [...foodTemplate.foods],
+    },
+    seedCyclingGuidance: {
+      ...seedTemplate,
+      seeds: seedTemplate.seeds.map((seed) => ({ ...seed })),
     },
     symptomSuggestions,
     disclaimer: EDUCATIONAL_DISCLAIMER,

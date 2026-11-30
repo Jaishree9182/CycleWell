@@ -34,6 +34,19 @@ async function runTests() {
       assert.ok(!foodText.includes(forbidden), `${label}: foodRecommendations must not contain "${forbidden}"`);
     }
 
+    assert.ok(res.seedCyclingGuidance && typeof res.seedCyclingGuidance === 'object', `${label}: seedCyclingGuidance required`);
+    assert.ok(typeof res.seedCyclingGuidance.title === 'string' && res.seedCyclingGuidance.title.length > 0, `${label}: seedCyclingGuidance.title required`);
+    assert.ok(typeof res.seedCyclingGuidance.phaseAssociation === 'string' && res.seedCyclingGuidance.phaseAssociation.length > 0, `${label}: phaseAssociation required`);
+    assert.ok(Array.isArray(res.seedCyclingGuidance.seeds) && res.seedCyclingGuidance.seeds.length > 0, `${label}: seeds must be non-empty array`);
+    assert.ok(typeof res.seedCyclingGuidance.traditionalContext === 'string' && res.seedCyclingGuidance.traditionalContext.length > 0, `${label}: traditionalContext required`);
+    assert.ok(typeof res.seedCyclingGuidance.evidenceAndSafetyNote === 'string' && res.seedCyclingGuidance.evidenceAndSafetyNote.includes('limited'), `${label}: evidenceAndSafetyNote must note limited evidence`);
+    assert.ok(res.seedCyclingGuidance.evidenceAndSafetyNote.toLowerCase().includes('allergies'), `${label}: evidenceAndSafetyNote must include allergy caution`);
+
+    const seedText = JSON.stringify(res.seedCyclingGuidance).toLowerCase();
+    for (const forbidden of ['balances hormones', 'induces ovulation', 'regulates periods', 'treats pcos', 'supplement', 'detox', 'fasting']) {
+      assert.ok(!seedText.includes(forbidden), `${label}: seedCyclingGuidance must not contain "${forbidden}"`);
+    }
+
     assert.strictEqual(res.disclaimer, EDUCATIONAL_DISCLAIMER, `${label}: disclaimer must match`);
   };
 
@@ -401,7 +414,96 @@ async function runTests() {
     console.log('✔ TC-18: All 4 estimated phases have distinct foodRecommendations passed.');
   }
 
-  console.log('\nAll 18 Lifestyle Guidance Service Unit Tests passed!');
+  // 19. CW-12: Seed cycling follicular vs luteal vs general/extended
+  {
+    const follicular = await generateLifestyleGuidance({
+      currentDate: now,
+      mockData: {
+        user: { cycleSettings: { averageCycleLength: 28, averagePeriodLength: 5 } },
+        cycles: [{ startDate: daysAgo(8), isOngoing: true }],
+        logs: [],
+      },
+    });
+    const luteal = await generateLifestyleGuidance({
+      currentDate: now,
+      mockData: {
+        user: { cycleSettings: { averageCycleLength: 28, averagePeriodLength: 5 } },
+        cycles: [{ startDate: daysAgo(21), isOngoing: true }],
+        logs: [],
+      },
+    });
+    const pcos = await generateLifestyleGuidance({
+      currentDate: now,
+      mockData: {
+        user: { healthPreferences: { preferenceStatus: 'SELECTED', conditions: ['PCOS'] } },
+        cycles: [{ startDate: daysAgo(8), isOngoing: true }],
+        logs: [],
+      },
+    });
+    const extended = await generateLifestyleGuidance({
+      currentDate: now,
+      mockData: {
+        user: { cycleSettings: { averageCycleLength: 28, averagePeriodLength: 5 } },
+        cycles: [{ startDate: daysAgo(34), isOngoing: true }],
+        logs: [],
+      },
+    });
+
+    assert.notStrictEqual(
+      follicular.seedCyclingGuidance.phaseAssociation,
+      luteal.seedCyclingGuidance.phaseAssociation,
+      'TC19: Follicular and luteal seed cycling phaseAssociation must be distinct'
+    );
+    assert.ok(
+      follicular.seedCyclingGuidance.seeds.some((s) => s.name.includes('Flaxseeds')),
+      'TC19: Follicular must include Flaxseeds'
+    );
+    assert.ok(
+      luteal.seedCyclingGuidance.seeds.some((s) => s.name.includes('Sesame')),
+      'TC19: Luteal must include Sesame Seeds'
+    );
+    assert.strictEqual(
+      pcos.seedCyclingGuidance.phaseAssociation,
+      'Cycle-Day Independent Overview',
+      'TC19: PCOS must receive cycle-day-independent seed cycling overview'
+    );
+    assert.strictEqual(
+      extended.seedCyclingGuidance.phaseAssociation,
+      'Cycle-Day Independent Overview',
+      'TC19: Extended cycle must receive cycle-day-independent seed cycling overview'
+    );
+
+    const menstrual = await generateLifestyleGuidance({
+      currentDate: now,
+      mockData: {
+        user: { cycleSettings: { averageCycleLength: 28, averagePeriodLength: 5 } },
+        cycles: [{ startDate: daysAgo(1), isOngoing: true }],
+        logs: [],
+      },
+    });
+    const ovulatory = await generateLifestyleGuidance({
+      currentDate: now,
+      mockData: {
+        user: { cycleSettings: { averageCycleLength: 28, averagePeriodLength: 5 } },
+        cycles: [{ startDate: daysAgo(13), isOngoing: true }],
+        logs: [],
+      },
+    });
+
+    assert.strictEqual(
+      menstrual.seedCyclingGuidance.phaseAssociation,
+      'Cycle-Day Independent Overview',
+      'TC19: Menstrual phase must receive cycle-day-independent seed cycling overview'
+    );
+    assert.strictEqual(
+      ovulatory.seedCyclingGuidance.phaseAssociation,
+      'Cycle-Day Independent Overview',
+      'TC19: Ovulatory window must receive cycle-day-independent seed cycling overview'
+    );
+    console.log('✔ TC-19: Seed cycling follicular, luteal, menstrual, ovulatory, PCOS, and extended cycle passed.');
+  }
+
+  console.log('\nAll 19 Lifestyle Guidance Service Unit Tests passed!');
 }
 
 runTests().catch((err) => {
