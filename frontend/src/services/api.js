@@ -387,3 +387,21 @@ export async function updateConditionPreferences(preferences, token) {
 
   return handleResponse(response);
 }
+
+/* ==========================================================================
+   LIFESTYLE GUIDANCE API METHODS (/api/guidance)
+   ========================================================================== */
+
+/**
+ * Fetch personalized lifestyle guidance for authenticated user
+ * @param {string} [token]
+ * @returns {Promise<{ status: string, data: object }>}
+ */
+export async function getLifestyleGuidance(token) {
+  const response = await fetch(`${API_BASE_URL}/api/guidance`, {
+    method: 'GET',
+    headers: getAuthHeaders(token),
+  });
+
+  return handleResponse(response);
+}
