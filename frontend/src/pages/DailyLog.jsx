@@ -44,6 +44,7 @@ export default function DailyLog() {
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [flow, setFlow] = useState('none');
   const [symptoms, setSymptoms] = useState([]);
+  const [symptomFree, setSymptomFree] = useState(false);
   const [mood, setMood] = useState('');
   const [notes, setNotes] = useState('');
   const [editingId, setEditingId] = useState(null);
@@ -73,11 +74,24 @@ export default function DailyLog() {
     }
   }, [fetchLogsByRange, startDateFilter, endDateFilter]);
 
-  // Symptom toggling
+  // Symptom toggling: selecting a symptom automatically resets symptomFree to false
   const toggleSymptom = (sym) => {
-    setSymptoms((prev) =>
-      prev.includes(sym) ? prev.filter((s) => s !== sym) : [...prev, sym]
-    );
+    setSymptoms((prev) => {
+      const updated = prev.includes(sym) ? prev.filter((s) => s !== sym) : [...prev, sym];
+      return updated;
+    });
+    setSymptomFree(false);
+  };
+
+  // Symptom-free toggle: selecting symptom-free clears all symptoms
+  const toggleSymptomFree = () => {
+    setSymptomFree((prev) => {
+      const nextVal = !prev;
+      if (nextVal) {
+        setSymptoms([]);
+      }
+      return nextVal;
+    });
   };
 
   // Start edit setup
@@ -86,6 +100,7 @@ export default function DailyLog() {
     setDate(log.date ? log.date.slice(0, 10) : '');
     setFlow(log.flow || 'none');
     setSymptoms(log.symptoms || []);
+    setSymptomFree(Boolean(log.symptomFree));
     setMood(log.mood || '');
     setNotes(log.notes || '');
     setFormError('');
@@ -98,6 +113,7 @@ export default function DailyLog() {
     setDate(new Date().toISOString().slice(0, 10));
     setFlow('none');
     setSymptoms([]);
+    setSymptomFree(false);
     setMood('');
     setNotes('');
     setFormError('');
@@ -114,12 +130,18 @@ export default function DailyLog() {
       return;
     }
 
+    if (symptomFree && symptoms.length > 0) {
+      setFormError('symptomFree cannot be true when symptoms are selected.');
+      return;
+    }
+
     setSubmitting(true);
     try {
       if (editingId) {
         await updateDailyLog(editingId, {
           flow,
           symptoms,
+          symptomFree,
           mood: mood || null,
           notes: notes.trim() || null,
         });
@@ -130,6 +152,7 @@ export default function DailyLog() {
           date,
           flow,
           symptoms,
+          symptomFree,
           mood: mood || null,
           notes: notes.trim() || null,
         });
@@ -226,14 +249,23 @@ export default function DailyLog() {
 
             {/* Symptoms selection */}
             <div className="form-group">
-              <label className="form-label">Symptoms</label>
+              <label className="form-label">Symptoms & Physical Signals</label>
               <div className="symptom-chips">
+                <button
+                  type="button"
+                  className={`chip-btn chip-btn-symptom-free ${symptomFree ? 'selected' : ''}`}
+                  onClick={toggleSymptomFree}
+                  aria-pressed={symptomFree}
+                >
+                  <span className="symptom-free-icon">✓</span> Symptom-free today
+                </button>
                 {SYMPTOM_OPTIONS.map((s) => (
                   <button
                     key={s}
                     type="button"
                     className={`chip-btn ${symptoms.includes(s) ? 'selected' : ''}`}
                     onClick={() => toggleSymptom(s)}
+                    aria-pressed={symptoms.includes(s)}
                   >
                     {s.replace('_', ' ')}
                   </button>
@@ -343,6 +375,9 @@ export default function DailyLog() {
                     )}
                     {item.mood && (
                       <span className="tag tag-mood">Mood: {item.mood}</span>
+                    )}
+                    {item.symptomFree && (
+                      <span className="tag tag-symptom-free">Symptom-free</span>
                     )}
                     {item.symptoms &&
                       item.symptoms.map((s) => (
