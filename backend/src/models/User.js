@@ -41,6 +41,22 @@ const userSchema = new mongoose.Schema(
         max: [15, 'Average period length cannot exceed 15 days'],
       },
     },
+    healthPreferences: {
+      conditions: {
+        type: [String],
+        enum: ['PCOS', 'IRREGULAR_CYCLES', 'SEVERE_PMS'],
+        default: [],
+      },
+      preferenceStatus: {
+        type: String,
+        enum: ['NOT_SET', 'SELECTED', 'NONE', 'PREFER_NOT_TO_SAY'],
+        default: 'NOT_SET',
+      },
+      updatedAt: {
+        type: Date,
+        default: Date.now,
+      },
+    },
   },
   {
     timestamps: true,

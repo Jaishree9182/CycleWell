@@ -336,3 +336,54 @@ export async function getBodyLiteracyScore(token) {
   return handleResponse(response);
 }
 
+/* ==========================================================================
+   HORMONE CONDITION PREFERENCES API METHODS (/api/conditions)
+   ========================================================================== */
+
+/**
+ * Fetch condition / health preferences for authenticated user
+ * @param {string} [token]
+ * @returns {Promise<{
+ *   status: string,
+ *   data: {
+ *     healthPreferences: {
+ *       conditions: string[],
+ *       preferenceStatus: 'NOT_SET' | 'SELECTED' | 'NONE' | 'PREFER_NOT_TO_SAY',
+ *       updatedAt: string
+ *     }
+ *   }
+ * }>}
+ */
+export async function getConditionPreferences(token) {
+  const response = await fetch(`${API_BASE_URL}/api/conditions`, {
+    method: 'GET',
+    headers: getAuthHeaders(token),
+  });
+
+  return handleResponse(response);
+}
+
+/**
+ * Update condition / health preferences for authenticated user
+ * @param {{ conditions: string[], preferenceStatus: string }} preferences
+ * @param {string} [token]
+ * @returns {Promise<{
+ *   status: string,
+ *   data: {
+ *     healthPreferences: {
+ *       conditions: string[],
+ *       preferenceStatus: 'NOT_SET' | 'SELECTED' | 'NONE' | 'PREFER_NOT_TO_SAY',
+ *       updatedAt: string
+ *     }
+ *   }
+ * }>}
+ */
+export async function updateConditionPreferences(preferences, token) {
+  const response = await fetch(`${API_BASE_URL}/api/conditions`, {
+    method: 'PUT',
+    headers: getAuthHeaders(token),
+    body: JSON.stringify(preferences),
+  });
+
+  return handleResponse(response);
+}
