@@ -6,6 +6,7 @@ import { useDailyLogs } from '../context/DailyLogContext';
 import { useScore } from '../context/ScoreContext';
 import { getLifestyleGuidance } from '../services/api';
 import LifestyleGuidance from '../components/LifestyleGuidance';
+import SmartReminders from '../components/SmartReminders';
 import '../styles/Dashboard.css';
 
 function formatDate(dateValue) {
@@ -464,6 +465,8 @@ export default function Dashboard() {
             </div>
           )}
         </section>
+
+        <SmartReminders token={token} />
 
         <LifestyleGuidance
           guidance={guidance}
