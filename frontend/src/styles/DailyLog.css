@@ -28,6 +28,32 @@
   font-weight: 600;
 }
 
+.chip-btn.chip-btn-symptom-free {
+  border-color: #cbd5e1;
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 500;
+}
+
+.chip-btn.chip-btn-symptom-free:hover {
+  border-color: #a7f3d0;
+  background-color: #f0fdf4;
+  color: #047857;
+}
+
+.chip-btn.chip-btn-symptom-free.selected {
+  background-color: #ecfdf5;
+  border-color: #10b981;
+  color: #065f46;
+  font-weight: 600;
+  box-shadow: 0 0 0 1px #10b981;
+}
+
+.symptom-free-icon {
+  margin-right: 0.25rem;
+  font-weight: bold;
+}
+
 .flow-selector {
   display: flex;
   flex-wrap: wrap;
@@ -105,6 +131,13 @@
   background-color: #fef3c7;
   border-color: #fde68a;
   color: #92400e;
+  font-weight: 600;
+}
+
+.tag.tag-symptom-free {
+  background-color: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
   font-weight: 600;
 }
 
