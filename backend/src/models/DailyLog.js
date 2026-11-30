@@ -44,6 +44,10 @@ const dailyLogSchema = new mongoose.Schema(
         },
       },
     ],
+    symptomFree: {
+      type: Boolean,
+      default: false,
+    },
     mood: {
       type: String,
       enum: {

@@ -302,3 +302,37 @@ export async function deleteDailyLog(id, token) {
 
   return handleResponse(response);
 }
+
+/* ==========================================================================
+   BODY LITERACY SCORE API METHODS
+   ========================================================================== */
+
+/**
+ * Fetch Body Literacy Score for authenticated user
+ * @param {string} [token]
+ * @returns {Promise<{
+ *   status: string,
+ *   data: {
+ *     score: number,
+ *     status: string,
+ *     tier: string,
+ *     evaluatedDays: number,
+ *     breakdown: {
+ *       consistency: { score: number, max: number, daysLogged: number, daysExpected: number, ratio: number },
+ *       cycleAwareness: { score: number, max: number, hasCycle: boolean, periodCompletenessScore: number, notesScore: number },
+ *       symptomAwareness: { score: number, max: number, observedRatio: number, targetRatio: number },
+ *       emotionalAwareness: { score: number, max: number, moodRatio: number, targetRatio: number }
+ *     },
+ *     recommendation: { key: string, text: string }
+ *   }
+ * }>}
+ */
+export async function getBodyLiteracyScore(token) {
+  const response = await fetch(`${API_BASE_URL}/api/score`, {
+    method: 'GET',
+    headers: getAuthHeaders(token),
+  });
+
+  return handleResponse(response);
+}
+

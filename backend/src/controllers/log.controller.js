@@ -17,7 +17,7 @@ const toUtcMidnight = (inputDate) => {
  */
 const upsertDailyLog = async (req, res) => {
   try {
-    const { date, flow, symptoms, mood, notes, cycleId } = req.body;
+    const { date, flow, symptoms, symptomFree, mood, notes, cycleId } = req.body;
 
     if (!date) {
       return res.status(400).json({
@@ -31,6 +31,15 @@ const upsertDailyLog = async (req, res) => {
       return res.status(400).json({
         status: 'error',
         message: 'date must be a valid date',
+      });
+    }
+
+    // Mutual exclusion validation: symptomFree cannot be true when symptoms are selected
+    const effectiveSymptomFree = Boolean(symptomFree);
+    if (effectiveSymptomFree && Array.isArray(symptoms) && symptoms.length > 0) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'symptomFree cannot be true when symptoms are selected.',
       });
     }
 
@@ -64,6 +73,11 @@ const upsertDailyLog = async (req, res) => {
 
     if (flow !== undefined) updateData.flow = flow;
     if (symptoms !== undefined) updateData.symptoms = symptoms;
+    if (symptomFree !== undefined) {
+      updateData.symptomFree = Boolean(symptomFree);
+    } else if (!isUpdate) {
+      updateData.symptomFree = false;
+    }
     if (mood !== undefined) updateData.mood = mood;
     if (notes !== undefined) updateData.notes = notes ? String(notes).trim() : null;
     if (cycleId !== undefined) updateData.cycleId = validatedCycleId;
@@ -186,10 +200,22 @@ const updateDailyLog = async (req, res) => {
       });
     }
 
-    const { flow, symptoms, mood, notes } = req.body;
+    const { flow, symptoms, symptomFree, mood, notes } = req.body;
+
+    // Determine final symptoms and final symptomFree state to validate mutual exclusion
+    const finalSymptomFree = symptomFree !== undefined ? Boolean(symptomFree) : Boolean(log.symptomFree);
+    const finalSymptoms = symptoms !== undefined ? symptoms : log.symptoms;
+
+    if (finalSymptomFree && Array.isArray(finalSymptoms) && finalSymptoms.length > 0) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'symptomFree cannot be true when symptoms are selected.',
+      });
+    }
 
     if (flow !== undefined) log.flow = flow;
     if (symptoms !== undefined) log.symptoms = symptoms;
+    if (symptomFree !== undefined) log.symptomFree = Boolean(symptomFree);
     if (mood !== undefined) log.mood = mood;
     if (notes !== undefined) log.notes = notes ? String(notes).trim() : null;
 

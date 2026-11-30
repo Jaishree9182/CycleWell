@@ -408,6 +408,175 @@
   font-size: 0.9rem;
 }
 
+/* ==========================================================================
+   BODY LITERACY SCORE CARD STYLES
+   ========================================================================== */
+.dashboard-status-pill.onboarding {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.score-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.score-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  background-color: #fdf8fa;
+  border: 1px solid #f8e5ee;
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.score-main-gauge {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.score-number-display {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.score-value {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #d84a75;
+  letter-spacing: -0.02em;
+}
+
+.score-total {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #9c7b88;
+}
+
+.score-tier-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #5a3847;
+}
+
+.score-recommendation-box {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background-color: #ffffff;
+  border: 1px solid #f2dde6;
+  border-radius: 0.75rem;
+  padding: 0.875rem 1.125rem;
+  box-shadow: 0 2px 6px -1px rgba(216, 74, 117, 0.05);
+}
+
+.score-rec-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #d84a75;
+}
+
+.score-rec-text {
+  margin: 0;
+  font-size: 0.925rem;
+  line-height: 1.45;
+  color: #4a2c3a;
+}
+
+.score-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.score-component-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background-color: #ffffff;
+  border: 1px solid #f0e4ea;
+  border-radius: 0.875rem;
+  padding: 1rem 1.125rem;
+  box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.03);
+}
+
+.score-comp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.score-comp-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #3b222d;
+}
+
+.score-comp-points {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #d84a75;
+}
+
+.score-comp-max {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #9c7b88;
+}
+
+.score-progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: #f7ebf0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.score-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.score-progress-fill.consistency {
+  background-color: #d84a75;
+}
+
+.score-progress-fill.cycle {
+  background-color: #f472b6;
+}
+
+.score-progress-fill.symptoms {
+  background-color: #fb7185;
+}
+
+.score-progress-fill.mood {
+  background-color: #e879f9;
+}
+
+.score-comp-sub {
+  font-size: 0.775rem;
+  color: #7d5b68;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 768px) {
+  .score-breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 768px) {
   .dashboard-metrics-grid {

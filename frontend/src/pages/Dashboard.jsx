@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCycles } from '../context/CycleContext';
 import { useDailyLogs } from '../context/DailyLogContext';
+import { getBodyLiteracyScore } from '../services/api';
 import '../styles/Dashboard.css';
 
 function formatDate(dateValue) {
@@ -42,7 +43,7 @@ function formatSymptomLabel(symptom) {
 }
 
 export default function Dashboard() {
-  const { user, logout } = useAuth();
+  const { user, token, logout } = useAuth();
   const {
     activeCycle,
     loading: cyclesLoading,
@@ -54,6 +55,37 @@ export default function Dashboard() {
     error: logsError,
     fetchLogsByRange,
   } = useDailyLogs();
+
+  const [scoreData, setScoreData] = useState(null);
+  const [scoreLoading, setScoreLoading] = useState(true);
+  const [scoreError, setScoreError] = useState(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    setScoreLoading(true);
+    setScoreError(null);
+
+    getBodyLiteracyScore(token)
+      .then((res) => {
+        if (isMounted) {
+          setScoreData(res?.data || null);
+        }
+      })
+      .catch((err) => {
+        if (isMounted) {
+          setScoreError(err.message || 'Failed to load Body Literacy Score');
+        }
+      })
+      .finally(() => {
+        if (isMounted) {
+          setScoreLoading(false);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [token, activeCycle, logs]);
 
   useEffect(() => {
     const end = new Date();
@@ -133,6 +165,166 @@ export default function Dashboard() {
               Manage Cycles
             </Link>
           </div>
+        </section>
+
+        {/* Body Literacy Score Section */}
+        <section className="dashboard-card" aria-labelledby="score-section-title">
+          <div className="dashboard-card-header">
+            <h2 id="score-section-title" className="dashboard-section-title">
+              Body Literacy Score
+            </h2>
+            {scoreData && (
+              <span className={`dashboard-status-pill ${scoreData.status === 'onboarding' ? 'onboarding' : 'active'}`}>
+                {scoreData.status === 'onboarding' ? 'New Explorer' : scoreData.tier}
+              </span>
+            )}
+          </div>
+
+          {scoreLoading && (
+            <p className="dashboard-loading">Calculating your Body Literacy Score...</p>
+          )}
+
+          {!scoreLoading && scoreError && (
+            <div className="dashboard-error" role="alert">
+              {scoreError}
+            </div>
+          )}
+
+          {!scoreLoading && !scoreError && scoreData && (
+            <div className="score-container">
+              <div className="score-summary-row">
+                <div className="score-main-gauge">
+                  <div className="score-number-display">
+                    <span className="score-value">{scoreData.score}</span>
+                    <span className="score-total">/100</span>
+                  </div>
+                  <span className="score-tier-label">{scoreData.tier}</span>
+                </div>
+
+                {scoreData.recommendation?.text && (
+                  <div className="score-recommendation-box">
+                    <span className="score-rec-badge">Personalized Focus</span>
+                    <p className="score-rec-text">{scoreData.recommendation.text}</p>
+                  </div>
+                )}
+              </div>
+
+              <div className="score-breakdown-grid">
+                <div className="score-component-card">
+                  <div className="score-comp-header">
+                    <span className="score-comp-title">Tracking Consistency</span>
+                    <span className="score-comp-points">
+                      {scoreData.breakdown?.consistency?.score ?? 0}
+                      <span className="score-comp-max"> / {scoreData.breakdown?.consistency?.max ?? 35}</span>
+                    </span>
+                  </div>
+                  <div className="score-progress-bar">
+                    <div
+                      className="score-progress-fill consistency"
+                      style={{
+                        width: `${Math.min(
+                          100,
+                          Math.round(
+                            ((scoreData.breakdown?.consistency?.score ?? 0) /
+                              (scoreData.breakdown?.consistency?.max || 35)) *
+                              100
+                          )
+                        )}%`,
+                      }}
+                    />
+                  </div>
+                  <span className="score-comp-sub">
+                    {scoreData.breakdown?.consistency?.daysLogged ?? 0} of{' '}
+                    {scoreData.breakdown?.consistency?.daysExpected ?? 12} target days in window
+                  </span>
+                </div>
+
+                <div className="score-component-card">
+                  <div className="score-comp-header">
+                    <span className="score-comp-title">Cycle Awareness</span>
+                    <span className="score-comp-points">
+                      {scoreData.breakdown?.cycleAwareness?.score ?? 0}
+                      <span className="score-comp-max"> / {scoreData.breakdown?.cycleAwareness?.max ?? 25}</span>
+                    </span>
+                  </div>
+                  <div className="score-progress-bar">
+                    <div
+                      className="score-progress-fill cycle"
+                      style={{
+                        width: `${Math.min(
+                          100,
+                          Math.round(
+                            ((scoreData.breakdown?.cycleAwareness?.score ?? 0) /
+                              (scoreData.breakdown?.cycleAwareness?.max || 25)) *
+                              100
+                          )
+                        )}%`,
+                      }}
+                    />
+                  </div>
+                  <span className="score-comp-sub">
+                    Period completeness ({scoreData.breakdown?.cycleAwareness?.periodCompletenessScore ?? 0}/10) & notes ({scoreData.breakdown?.cycleAwareness?.notesScore ?? 0}/5)
+                  </span>
+                </div>
+
+                <div className="score-component-card">
+                  <div className="score-comp-header">
+                    <span className="score-comp-title">Physical Observation</span>
+                    <span className="score-comp-points">
+                      {scoreData.breakdown?.symptomAwareness?.score ?? 0}
+                      <span className="score-comp-max"> / {scoreData.breakdown?.symptomAwareness?.max ?? 20}</span>
+                    </span>
+                  </div>
+                  <div className="score-progress-bar">
+                    <div
+                      className="score-progress-fill symptoms"
+                      style={{
+                        width: `${Math.min(
+                          100,
+                          Math.round(
+                            ((scoreData.breakdown?.symptomAwareness?.score ?? 0) /
+                              (scoreData.breakdown?.symptomAwareness?.max || 20)) *
+                              100
+                          )
+                        )}%`,
+                      }}
+                    />
+                  </div>
+                  <span className="score-comp-sub">
+                    {Math.round((scoreData.breakdown?.symptomAwareness?.observedRatio ?? 0) * 100)}% physical signals noted (target: 40%)
+                  </span>
+                </div>
+
+                <div className="score-component-card">
+                  <div className="score-comp-header">
+                    <span className="score-comp-title">Emotional Awareness</span>
+                    <span className="score-comp-points">
+                      {scoreData.breakdown?.emotionalAwareness?.score ?? 0}
+                      <span className="score-comp-max"> / {scoreData.breakdown?.emotionalAwareness?.max ?? 20}</span>
+                    </span>
+                  </div>
+                  <div className="score-progress-bar">
+                    <div
+                      className="score-progress-fill mood"
+                      style={{
+                        width: `${Math.min(
+                          100,
+                          Math.round(
+                            ((scoreData.breakdown?.emotionalAwareness?.score ?? 0) /
+                              (scoreData.breakdown?.emotionalAwareness?.max || 20)) *
+                              100
+                          )
+                        )}%`,
+                      }}
+                    />
+                  </div>
+                  <span className="score-comp-sub">
+                    {Math.round((scoreData.breakdown?.emotionalAwareness?.moodRatio ?? 0) * 100)}% mood check-ins (target: 50%)
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
         </section>
 
         <section className="dashboard-card" aria-labelledby="cycle-overview-title">

@@ -3,6 +3,7 @@ const cors = require('cors');
 const authRoutes = require('./routes/auth.routes');
 const cycleRoutes = require('./routes/cycle.routes');
 const logRoutes = require('./routes/log.routes');
+const scoreRoutes = require('./routes/score.routes');
 
 const app = express();
 
@@ -27,5 +28,6 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/cycles', cycleRoutes);
 app.use('/api/logs', logRoutes);
+app.use('/api/score', scoreRoutes);
 
 module.exports = app;
