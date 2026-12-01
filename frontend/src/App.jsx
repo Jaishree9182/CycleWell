@@ -10,6 +10,7 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Cycles from './pages/Cycles';
 import DailyLog from './pages/DailyLog';
+import HealthEducation from './pages/HealthEducation';
 import ConditionMode from './pages/ConditionMode';
 import DoctorReports from './pages/DoctorReports';
 
@@ -81,6 +82,7 @@ function AppRoutes() {
         <Route path="/cycles" element={<Cycles />} />
         <Route path="/daily-log" element={<DailyLog />} />
         <Route path="/conditions" element={<ConditionMode />} />
+        <Route path="/health-education" element={<HealthEducation />} />
         <Route path="/doctor-reports" element={<DoctorReports />} />
       </Route>
 

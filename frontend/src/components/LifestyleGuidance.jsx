@@ -20,6 +20,12 @@ export default function LifestyleGuidance({
   const symptomSuggestions = Array.isArray(guidance?.symptomSuggestions)
     ? guidance.symptomSuggestions
     : [];
+  const foodRecommendations = guidance?.foodRecommendations || null;
+  const foodList = Array.isArray(foodRecommendations?.foods)
+    ? foodRecommendations.foods
+    : [];
+  const seedCycling = guidance?.seedCyclingGuidance || null;
+  const seedList = Array.isArray(seedCycling?.seeds) ? seedCycling.seeds : [];
   const disclaimer = guidance?.disclaimer;
 
   return (
@@ -84,6 +90,86 @@ export default function LifestyleGuidance({
               </div>
             ))}
           </div>
+
+          {foodRecommendations && (
+            <div className="guidance-food-section">
+              <h3 className="guidance-subheading">Food &amp; Nutrition Recommendations</h3>
+              {foodRecommendations.title && (
+                <p className="guidance-food-title">{foodRecommendations.title}</p>
+              )}
+
+              {foodList.length > 0 && (
+                <ul className="guidance-food-list" aria-label="Recommended foods">
+                  {foodList.map((food) => (
+                    <li key={food} className="guidance-food-chip">
+                      {food}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {foodRecommendations.nutritionalBenefits && (
+                <p className="guidance-food-detail">
+                  <strong>Nutritional benefits:</strong> {foodRecommendations.nutritionalBenefits}
+                </p>
+              )}
+
+              {foodRecommendations.hydrationTip && (
+                <p className="guidance-food-detail">
+                  <strong>Hydration tip:</strong> {foodRecommendations.hydrationTip}
+                </p>
+              )}
+
+              {foodRecommendations.mealIdea && (
+                <p className="guidance-food-detail">
+                  <strong>Simple meal idea:</strong> {foodRecommendations.mealIdea}
+                </p>
+              )}
+            </div>
+          )}
+
+          {seedCycling && (
+            <div className="guidance-seed-section">
+              <div className="guidance-seed-header">
+                <h3 className="guidance-subheading">
+                  {seedCycling.title || 'Seed Cycling Education'}
+                </h3>
+                {seedCycling.phaseAssociation && (
+                  <span className="guidance-seed-badge">
+                    {seedCycling.phaseAssociation}
+                  </span>
+                )}
+              </div>
+
+              {seedCycling.traditionalContext && (
+                <p className="guidance-food-detail">{seedCycling.traditionalContext}</p>
+              )}
+
+              {seedList.length > 0 && (
+                <div className="guidance-seed-grid">
+                  {seedList.map((seed) => (
+                    <div key={seed.name} className="guidance-seed-card">
+                      <h4 className="guidance-seed-name">{seed.name}</h4>
+                      {seed.foodUses && (
+                        <p className="guidance-food-detail">
+                          <strong>Food uses:</strong> {seed.foodUses}
+                        </p>
+                      )}
+                      {seed.nutritionalInfo && (
+                        <p className="guidance-food-detail">
+                          <strong>Nutrition:</strong> {seed.nutritionalInfo}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {seedCycling.evidenceAndSafetyNote && (
+                <p className="guidance-seed-safety">{seedCycling.evidenceAndSafetyNote}</p>
+              )}
+            </div>
+          )}
 
           {symptomSuggestions.length > 0 && (
             <div className="guidance-symptoms-section">

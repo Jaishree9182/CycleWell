@@ -102,6 +102,174 @@ const PHASE_GUIDANCE_MAP = {
   },
 };
 
+const FOOD_RECOMMENDATIONS_MAP = {
+  menstrual: {
+    title: 'Warm, Iron-Rich Comfort Foods',
+    foods: [
+      'Palak (spinach) and methi',
+      'Moong dal and masoor dal',
+      'Dates and raisins',
+      'Sesame seeds (til)',
+      'Warm vegetable khichdi',
+      'Citrus fruits like orange or amla',
+    ],
+    nutritionalBenefits:
+      'Provides dietary iron, plant protein, and vitamin C to support everyday energy and comfort during menstruation.',
+    hydrationTip:
+      'Sip warm water, ginger-infused water, or mild jeera water steadily throughout the day.',
+    mealIdea:
+      'Warm moong dal khichdi with sautéed palak and a side of plain curd (dahi).',
+  },
+  follicular: {
+    title: 'Fresh, Energizing Whole Foods',
+    foods: [
+      'Sprouted moong or chana',
+      'Oats and poha',
+      'Seasonal fruits like papaya and berries',
+      'Pumpkin seeds and almonds',
+      'Fresh curd (dahi) or buttermilk',
+      'Colorful vegetables like carrots and bell peppers',
+    ],
+    nutritionalBenefits:
+      'Offers fiber, B-vitamins, and steady complex carbohydrates to support daily energy.',
+    hydrationTip:
+      'Keep a bottle of plain water nearby and include hydrating foods like cucumber or chaas.',
+    mealIdea:
+      'Vegetable poha topped with roasted peanuts and a bowl of fresh fruit.',
+  },
+  ovulatory_window: {
+    title: 'Light, Fiber-Rich Balanced Meals',
+    foods: [
+      'Chickpeas (kabuli chana) and rajma',
+      'Whole wheat roti or brown rice',
+      'Cucumber, tomato, and leafy greens',
+      'Flaxseeds and walnuts',
+      'Fresh fruits like pomegranate and guava',
+    ],
+    nutritionalBenefits:
+      'Combines dietary fiber, antioxidants, and plant-based fats for balanced everyday nourishment.',
+    hydrationTip:
+      'Drink plenty of plain water or coconut water, especially if you are active.',
+    mealIdea:
+      'Chana and cucumber salad with whole wheat roti and a glass of lightly spiced buttermilk.',
+  },
+  luteal: {
+    title: 'Steady, Grounding Nourishment',
+    foods: [
+      'Sweet potato and roasted makhana',
+      'Whole grains like ragi, jowar, or oats',
+      'Bananas and soaked almonds',
+      'Lentils and kidney beans (rajma)',
+      'Sunflower seeds and peanuts',
+    ],
+    nutritionalBenefits:
+      'Supplies complex carbohydrates, magnesium-rich whole foods, and fiber to help keep energy steady.',
+    hydrationTip:
+      'Stay consistent with water intake and enjoy warm herbal infusions like chamomile or mint.',
+    mealIdea:
+      'Rajma chawal with a fresh kachumber salad, or warm oats with banana and soaked almonds.',
+  },
+  general_wellness: {
+    title: 'Balanced Everyday Wellness Foods',
+    foods: [
+      'Leafy greens (palak, amaranth)',
+      'Lentils, beans, and roasted chana',
+      'Whole grains (roti, rice, millets, oats)',
+      'Fresh curd (dahi)',
+      'Seasonal fruits, nuts, and seeds',
+    ],
+    nutritionalBenefits:
+      'Supports overall daily nutrition with a balanced mix of fiber, protein, and essential micronutrients.',
+    hydrationTip:
+      'Aim for regular sips of water across the day rather than waiting until you feel thirsty.',
+    mealIdea:
+      'A balanced thali with dal, seasonal sabzi, whole wheat roti, rice, and a small bowl of curd.',
+  },
+  extended_cycle: {
+    title: 'Gentle, Consistent Daily Nutrition',
+    foods: [
+      'Moong dal and chickpeas',
+      'Whole grains like millets, oats, or brown rice',
+      'Leafy greens and cooked vegetables',
+      'Plain curd (dahi)',
+      'Bananas, apples, and mixed nuts',
+    ],
+    nutritionalBenefits:
+      'Focuses on steady, accessible nourishment without relying on cycle-day-specific assumptions.',
+    hydrationTip:
+      'Keep hydration simple and consistent with plain water or lightly infused water.',
+    mealIdea:
+      'Soft vegetable dalia or dal-rice with lightly spiced sautéed vegetables and curd.',
+  },
+};
+
+const SEED_CYCLING_EVIDENCE_NOTE =
+  'Scientific evidence supporting seed cycling for hormone regulation or menstrual-condition treatment is limited. Seeds can be enjoyed as ordinary, nourishing foods if suitable for you. Avoid any seeds if you have seed allergies or specific dietary restrictions.';
+
+const FOLLICULAR_SEED_ENTRY = {
+  title: 'Seed Cycling Education (Traditional Practice)',
+  phaseAssociation: 'Follicular Phase (Traditional Approach)',
+  seeds: [
+    {
+      name: 'Flaxseeds (Alsi)',
+      foodUses: 'Sprinkle ground flaxseeds onto oatmeal, curd (dahi), smoothies, or roti dough.',
+      nutritionalInfo: 'Provides dietary fiber, plant-based omega-3 fats, and lignans.',
+    },
+    {
+      name: 'Pumpkin Seeds (Kaddu ke Beej)',
+      foodUses: 'Enjoy lightly roasted as a snack or toss onto salads, poha, or soups.',
+      nutritionalInfo: 'Contains plant protein, magnesium, zinc, and healthy unsaturated fats.',
+    },
+  ],
+  traditionalContext:
+    'In traditional wellness approaches, flaxseeds and pumpkin seeds are often paired with the first half of the cycle. This is a traditional food practice rather than a proven hormonal treatment.',
+  evidenceAndSafetyNote: SEED_CYCLING_EVIDENCE_NOTE,
+};
+
+const LUTEAL_SEED_ENTRY = {
+  title: 'Seed Cycling Education (Traditional Practice)',
+  phaseAssociation: 'Luteal Phase (Traditional Approach)',
+  seeds: [
+    {
+      name: 'Sesame Seeds (Til)',
+      foodUses: 'Add toasted sesame seeds to stir-fries, chutneys, salads, or warm vegetable dishes.',
+      nutritionalInfo: 'Provides calcium, iron, dietary fiber, and healthy fats.',
+    },
+    {
+      name: 'Sunflower Seeds',
+      foodUses: 'Mix into trail mixes, porridge, yogurt bowls, or roasted vegetable toppings.',
+      nutritionalInfo: 'Offers vitamin E, selenium, plant protein, and unsaturated fats.',
+    },
+  ],
+  traditionalContext:
+    'In traditional wellness approaches, sesame seeds and sunflower seeds are often paired with the second half of the cycle. This is a traditional food practice rather than a proven hormonal treatment.',
+  evidenceAndSafetyNote: SEED_CYCLING_EVIDENCE_NOTE,
+};
+
+const GENERAL_SEED_ENTRY = {
+  title: 'Seed Cycling Education (Traditional Practice)',
+  phaseAssociation: 'Cycle-Day Independent Overview',
+  seeds: [
+    {
+      name: 'Flaxseeds, Pumpkin, Sesame & Sunflower Seeds',
+      foodUses: 'Include a variety of everyday seeds in porridge, curd, salads, chutneys, or snacks.',
+      nutritionalInfo: 'Everyday seeds offer fiber, plant protein, minerals, and healthy fats.',
+    },
+  ],
+  traditionalContext:
+    'Seed cycling is a traditional wellness practice that pairs different seeds with cycle phases. Because your guidance is currently cycle-day independent, seeds are not assigned to an estimated phase.',
+  evidenceAndSafetyNote: SEED_CYCLING_EVIDENCE_NOTE,
+};
+
+const SEED_CYCLING_GUIDANCE_MAP = {
+  menstrual: GENERAL_SEED_ENTRY,
+  follicular: FOLLICULAR_SEED_ENTRY,
+  ovulatory_window: GENERAL_SEED_ENTRY,
+  luteal: LUTEAL_SEED_ENTRY,
+  general_wellness: GENERAL_SEED_ENTRY,
+  extended_cycle: GENERAL_SEED_ENTRY,
+};
+
 const SYMPTOM_SUGGESTIONS_MAP = {
   cramps: {
     symptom: 'cramps',
@@ -353,6 +521,8 @@ async function generateLifestyleGuidance({ userId, currentDate = new Date(), moc
   });
 
   const template = PHASE_GUIDANCE_MAP[phaseKey] || PHASE_GUIDANCE_MAP.general_wellness;
+  const foodTemplate = FOOD_RECOMMENDATIONS_MAP[phaseKey] || FOOD_RECOMMENDATIONS_MAP.general_wellness;
+  const seedTemplate = SEED_CYCLING_GUIDANCE_MAP[phaseKey] || SEED_CYCLING_GUIDANCE_MAP.general_wellness;
   const focusAreas = { ...template.focusAreas };
 
   if (preferences.conditions.includes('SEVERE_PMS')) {
@@ -372,6 +542,14 @@ async function generateLifestyleGuidance({ userId, currentDate = new Date(), moc
       confidenceNote: template.confidenceNote,
     },
     focusAreas,
+    foodRecommendations: {
+      ...foodTemplate,
+      foods: [...foodTemplate.foods],
+    },
+    seedCyclingGuidance: {
+      ...seedTemplate,
+      seeds: seedTemplate.seeds.map((seed) => ({ ...seed })),
+    },
     symptomSuggestions,
     disclaimer: EDUCATIONAL_DISCLAIMER,
   };
