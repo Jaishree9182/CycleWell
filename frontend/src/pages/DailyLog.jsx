@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { useDailyLogs } from '../context/DailyLogContext';
 import { useScore } from '../context/ScoreContext';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import '../styles/Cycles.css';
 import '../styles/DailyLog.css';
 
@@ -195,40 +196,64 @@ export default function DailyLog() {
   };
 
   return (
-    <div className="app-page">
-      <div className="app-container">
-        {/* Navigation Bar */}
-        <header className="page-nav-bar">
-          <Link to="/dashboard" className="nav-brand">
-            <span style={{ color: '#d84a75' }}>●</span> CycleWell
-          </Link>
-          <nav className="nav-links">
-            <Link to="/dashboard" className="nav-link">Dashboard</Link>
-            <Link to="/cycles" className="nav-link">Cycles</Link>
-            <Link to="/daily-log" className="nav-link active">Daily Log</Link>
-            <Link to="/conditions" className="nav-link">Health</Link>
-          </nav>
-        </header>
+    <>
+      <Navbar />
+      <div className="app-page">
+        <div className="app-container">
+
+        <section className="daily-hero" aria-labelledby="daily-page-title">
+          <div className="daily-hero-body">
+            <span className="daily-eyebrow">Daily Check-In</span>
+            <h1 id="daily-page-title" className="daily-hero-title">
+              Daily Symptom &amp; Wellness Log
+            </h1>
+            <p className="daily-hero-subtitle">
+              Record period flow, physical signals, mood, and everyday reflections in one calm check-in to spot personal patterns over time.
+            </p>
+          </div>
+          <div className="daily-hero-count" aria-live="polite">
+            <span className="daily-hero-count-num">{logs.length}</span>
+            <span className="daily-hero-count-label">
+              {logs.length === 1 ? 'Entry in range' : 'Entries in range'}
+            </span>
+          </div>
+        </section>
 
         {/* Status Alerts */}
-        {contextError && <div className="alert-box alert-error">{contextError}</div>}
-        {formError && <div className="alert-box alert-error">{formError}</div>}
-        {formSuccess && <div className="alert-box alert-success">{formSuccess}</div>}
+        {contextError && (
+          <div className="alert-box alert-error daily-alert" role="alert">
+            {contextError}
+          </div>
+        )}
+        {formError && (
+          <div className="alert-box alert-error daily-alert" role="alert">
+            {formError}
+          </div>
+        )}
+        {formSuccess && (
+          <div className="alert-box alert-success daily-alert" role="status">
+            {formSuccess}
+          </div>
+        )}
 
         {/* Daily Log Form */}
         <section className="content-card" aria-labelledby="daily-form-title">
-          <h2 id="daily-form-title" className="section-title" style={{ marginBottom: '1.25rem' }}>
-            {editingId ? 'Edit Daily Check-In' : 'Record Daily Check-In'}
-          </h2>
+          <div className="card-header-flex daily-form-header">
+            <h2 id="daily-form-title" className="section-title">
+              {editingId ? 'Edit Daily Check-In' : 'Record Daily Check-In'}
+            </h2>
+            {editingId && (
+              <span className="daily-editing-pill">Editing existing entry</span>
+            )}
+          </div>
 
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} className="daily-form">
             <div className="form-group">
               <label htmlFor="log-date" className="form-label">Date *</label>
               <input
                 id="log-date"
                 type="date"
-                className="form-input"
-                style={{ maxWidth: '240px' }}
+                className="form-input daily-date-input"
                 value={date}
                 disabled={Boolean(editingId)}
                 onChange={(e) => setDate(e.target.value)}
@@ -238,16 +263,18 @@ export default function DailyLog() {
 
             {/* Flow selection */}
             <div className="form-group">
-              <label className="form-label">Flow Intensity</label>
-              <div className="flow-selector">
+              <span className="form-label">Flow Intensity</span>
+              <div className="flow-selector" role="group" aria-label="Flow intensity">
                 {FLOW_OPTIONS.map((f) => (
                   <button
                     key={f}
                     type="button"
-                    className={`flow-btn ${flow === f ? 'selected' : ''}`}
+                    aria-pressed={flow === f}
+                    className={`flow-btn flow-btn-${f} ${flow === f ? 'selected' : ''}`}
                     onClick={() => setFlow(f)}
                   >
-                    {f}
+                    <span className="flow-btn-dot" aria-hidden="true" />
+                    <span>{f}</span>
                   </button>
                 ))}
               </div>
@@ -255,15 +282,15 @@ export default function DailyLog() {
 
             {/* Symptoms selection */}
             <div className="form-group">
-              <label className="form-label">Symptoms & Physical Signals</label>
-              <div className="symptom-chips">
+              <span className="form-label">Symptoms &amp; Physical Signals</span>
+              <div className="symptom-chips" role="group" aria-label="Symptoms and physical signals">
                 <button
                   type="button"
                   className={`chip-btn chip-btn-symptom-free ${symptomFree ? 'selected' : ''}`}
                   onClick={toggleSymptomFree}
                   aria-pressed={symptomFree}
                 >
-                  <span className="symptom-free-icon">✓</span> Symptom-free today
+                  <span className="symptom-free-icon" aria-hidden="true">✓</span> Symptom-free today
                 </button>
                 {SYMPTOM_OPTIONS.map((s) => (
                   <button
@@ -281,37 +308,54 @@ export default function DailyLog() {
 
             {/* Mood selection */}
             <div className="form-group">
-              <label htmlFor="log-mood" className="form-label">Mood</label>
-              <select
-                id="log-mood"
-                className="form-select"
-                style={{ maxWidth: '240px' }}
-                value={mood}
-                onChange={(e) => setMood(e.target.value)}
+              <div className="daily-field-head">
+                <span id="log-mood-label" className="form-label">
+                  Mood (Optional)
+                </span>
+                {mood && (
+                  <button
+                    type="button"
+                    className="daily-clear-mood-btn"
+                    onClick={() => setMood('')}
+                  >
+                    Clear mood
+                  </button>
+                )}
+              </div>
+              <div
+                className="mood-selector-grid"
+                role="group"
+                aria-labelledby="log-mood-label"
               >
-                <option value="">Select mood (Optional)</option>
                 {MOOD_OPTIONS.map((m) => (
-                  <option key={m} value={m}>
-                    {m.charAt(0).toUpperCase() + m.slice(1)}
-                  </option>
+                  <button
+                    key={m}
+                    type="button"
+                    aria-pressed={mood === m}
+                    className={`mood-card-btn ${mood === m ? 'selected' : ''}`}
+                    onClick={() => setMood((prev) => (prev === m ? '' : m))}
+                  >
+                    <span className="mood-card-dot" aria-hidden="true" />
+                    <span className="mood-card-label">{m}</span>
+                  </button>
                 ))}
-              </select>
+              </div>
             </div>
 
             {/* Notes */}
             <div className="form-group">
-              <label htmlFor="log-notes" className="form-label">Notes & Observations (Optional)</label>
+              <label htmlFor="log-notes" className="form-label">Notes &amp; Observations (Optional)</label>
               <textarea
                 id="log-notes"
-                className="form-textarea"
-                rows="2"
+                className="form-textarea daily-notes-textarea"
+                rows="3"
                 placeholder="Water intake, energy levels, medication, or thoughts..."
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
               />
             </div>
 
-            <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.25rem' }}>
+            <div className="daily-form-actions">
               <button type="submit" className="btn-primary" disabled={submitting}>
                 {submitting ? 'Saving...' : editingId ? 'Update Log' : 'Save Daily Log'}
               </button>
@@ -331,29 +375,27 @@ export default function DailyLog() {
           </div>
 
           <form onSubmit={handleApplyFilter} className="filter-bar">
-            <div className="form-group" style={{ margin: 0 }}>
-              <label htmlFor="filter-start" className="form-label" style={{ fontSize: '0.75rem' }}>From</label>
+            <div className="form-group daily-filter-group">
+              <label htmlFor="filter-start" className="form-label daily-filter-label">From</label>
               <input
                 id="filter-start"
                 type="date"
-                className="form-input"
-                style={{ padding: '0.45rem 0.65rem', fontSize: '0.85rem' }}
+                className="form-input daily-filter-input"
                 value={startDateFilter}
                 onChange={(e) => setStartDateFilter(e.target.value)}
               />
             </div>
-            <div className="form-group" style={{ margin: 0 }}>
-              <label htmlFor="filter-end" className="form-label" style={{ fontSize: '0.75rem' }}>To</label>
+            <div className="form-group daily-filter-group">
+              <label htmlFor="filter-end" className="form-label daily-filter-label">To</label>
               <input
                 id="filter-end"
                 type="date"
-                className="form-input"
-                style={{ padding: '0.45rem 0.65rem', fontSize: '0.85rem' }}
+                className="form-input daily-filter-input"
                 value={endDateFilter}
                 onChange={(e) => setEndDateFilter(e.target.value)}
               />
             </div>
-            <button type="submit" className="btn-secondary" style={{ padding: '0.45rem 1rem', fontSize: '0.85rem' }}>
+            <button type="submit" className="btn-secondary daily-filter-btn">
               Apply Range
             </button>
           </form>
@@ -361,7 +403,7 @@ export default function DailyLog() {
           {loading && logs.length === 0 ? (
             <div className="empty-state">Loading daily logs...</div>
           ) : logs.length === 0 ? (
-            <div className="empty-state">No logs recorded for this date range. Record today's check-in above!</div>
+            <div className="empty-state">No logs recorded for this date range. Record today&apos;s check-in above!</div>
           ) : (
             logs.map((item) => (
               <div key={item._id} className="log-item">
@@ -392,7 +434,7 @@ export default function DailyLog() {
                   </div>
 
                   {item.notes && (
-                    <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.875rem', color: '#4b5563' }}>
+                    <p className="daily-log-notes">
                       {item.notes}
                     </p>
                   )}
@@ -418,7 +460,9 @@ export default function DailyLog() {
             ))
           )}
         </section>
+        </div>
       </div>
-    </div>
+      <Footer />
+    </>
   );
 }

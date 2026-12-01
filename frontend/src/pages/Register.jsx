@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import Navbar from '../components/Navbar';
 import '../styles/AuthForm.css';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -168,39 +169,68 @@ function Register({ onSubmit, onNavigate, error = '' }) {
   };
 
   return (
-    <main className="auth-page">
-      <section className="auth-card" aria-labelledby="register-heading">
-        <header className="auth-header">
-          <div className="auth-brand">
-            <span className="auth-brand-icon" aria-hidden="true">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-                <path
-                  d="M12 7.5C13.9 9.7 15 11.4 15 13C15 14.6569 13.6569 16 12 16C10.3431 16 9 14.6569 9 13C9 11.4 10.1 9.7 12 7.5Z"
-                  fill="currentColor"
-                />
-              </svg>
-            </span>
-            <span className="auth-brand-name">CycleWell</span>
-          </div>
+    <div className="auth-shell">
+      <Navbar />
+      <main className="auth-page">
+        <div className="auth-split">
+          <aside className="auth-aside" aria-hidden="true">
+            <div>
+              <div className="auth-aside-floral">
+                <svg viewBox="0 0 112 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M56 12C46 32 46 56 56 76C66 56 66 32 56 12Z" fill="#F8DCD5" stroke="#D9A6A8" strokeWidth="1.5" strokeLinejoin="round" />
+                  <path d="M56 76C36 72 22 56 18 36C34 39 48 54 56 76Z" fill="#FFF1EF" stroke="#D9A6A8" strokeWidth="1.5" strokeLinejoin="round" />
+                  <path d="M56 76C76 72 90 56 94 36C78 39 64 54 56 76Z" fill="#FFF1EF" stroke="#D9A6A8" strokeWidth="1.5" strokeLinejoin="round" />
+                  <path d="M56 76C40 81 20 78 10 66C25 63 42 68 56 76Z" fill="#E5EDE3" stroke="#85A187" strokeWidth="1.4" strokeLinejoin="round" />
+                  <path d="M56 76C72 81 92 78 102 66C87 63 70 68 56 76Z" fill="#E5EDE3" stroke="#85A187" strokeWidth="1.4" strokeLinejoin="round" />
+                </svg>
+              </div>
+              <span className="auth-aside-eyebrow">Begin with Calm</span>
+              <h2 className="auth-aside-title">
+                Understand your phases. Honor your everyday wellbeing.
+              </h2>
+              <p className="auth-aside-copy">
+                Create your private wellness journal for tracking menstrual cycles, symptoms, and supportive daily care.
+              </p>
+            </div>
 
-          <h1 id="register-heading" className="auth-heading">
-            Create Account
-          </h1>
-          <p className="auth-subtitle">
-            Start tracking your menstrual cycle and personal wellness in one place.
-          </p>
-        </header>
+            <ul className="auth-aside-highlights">
+              <li>
+                <span className="auth-aside-dot" />
+                Simple cycle &amp; symptom tracking
+              </li>
+              <li>
+                <span className="auth-aside-dot auth-aside-dot-sage" />
+                Optional PCOS &amp; endometriosis preferences
+              </li>
+              <li>
+                <span className="auth-aside-dot" />
+                Evidence-informed guides &amp; doctor reports
+              </li>
+            </ul>
+          </aside>
+
+          <section className="auth-card" aria-labelledby="register-heading">
+            <header className="auth-header">
+              <div className="auth-brand">
+                <span className="auth-brand-icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2.5C11.4 7.5 11.4 13.8 14 18.5C16.6 13.8 16.6 7.5 14 2.5Z" fill="#F8DCD5" stroke="#D9A6A8" strokeWidth="1.35" strokeLinejoin="round" />
+                    <path d="M14 18.5C9.2 17.6 5.8 13.5 5 8.2C9 9 12.1 12.6 14 18.5Z" fill="#FFF1EF" stroke="#D9A6A8" strokeWidth="1.35" strokeLinejoin="round" />
+                    <path d="M14 18.5C18.8 17.6 22.2 13.5 23 8.2C19 9 15.9 12.6 14 18.5Z" fill="#FFF1EF" stroke="#D9A6A8" strokeWidth="1.35" strokeLinejoin="round" />
+                    <path d="M14 18.5C10.2 19.7 5.5 19 2.8 15.8C6.6 15 10.5 16.2 14 18.5Z" fill="#E5EDE3" stroke="#85A187" strokeWidth="1.2" strokeLinejoin="round" />
+                    <path d="M14 18.5C17.8 19.7 22.5 19 25.2 15.8C21.4 15 17.5 16.2 14 18.5Z" fill="#E5EDE3" stroke="#85A187" strokeWidth="1.2" strokeLinejoin="round" />
+                  </svg>
+                </span>
+                <span className="auth-brand-name">CycleWell</span>
+              </div>
+
+              <h1 id="register-heading" className="auth-heading">
+                Create Account
+              </h1>
+              <p className="auth-subtitle">
+                Start tracking your menstrual cycle and personal wellness in one place.
+              </p>
+            </header>
 
         {apiError && (
           <div
@@ -408,18 +438,20 @@ function Register({ onSubmit, onNavigate, error = '' }) {
           </button>
         </form>
 
-        <footer className="auth-footer">
-          Already have an account?{' '}
-          <a
-            href="/login"
-            className="auth-link"
-            onClick={handleLoginNavigation}
-          >
-            Log in
-          </a>
-        </footer>
-      </section>
-    </main>
+            <footer className="auth-footer">
+              Already have an account?{' '}
+              <a
+                href="/login"
+                className="auth-link"
+                onClick={handleLoginNavigation}
+              >
+                Log in
+              </a>
+            </footer>
+          </section>
+        </div>
+      </main>
+    </div>
   );
 }
 

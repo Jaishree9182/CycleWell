@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getDoctorReport } from '../services/api';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import '../styles/DoctorReports.css';
 
 function formatLocalDateParam(date) {
@@ -55,38 +56,21 @@ export default function DoctorReports() {
   };
 
   return (
-    <div className="report-page">
-      <div className="report-container">
-        <header className="report-nav">
-          <Link to="/dashboard" className="report-brand">
-            <span className="report-brand-dot" aria-hidden="true" />
-            <span>CycleWell</span>
-          </Link>
+    <>
+      <Navbar />
+      <div className="report-page">
+        <div className="report-container">
 
-          <nav className="report-nav-links" aria-label="Main navigation">
-            <Link to="/dashboard" className="report-nav-link">
-              Dashboard
-            </Link>
-            <Link to="/cycles" className="report-nav-link">
-              Cycles
-            </Link>
-            <Link to="/daily-log" className="report-nav-link">
-              Daily Log
-            </Link>
-            <Link to="/health-education" className="report-nav-link">
-              Health Education
-            </Link>
-            <Link to="/doctor-reports" className="report-nav-link active">
-              Doctor Reports
-            </Link>
-          </nav>
-        </header>
-
-        <section className="report-card report-no-print">
-          <h1 className="report-heading">Doctor-Ready Cycle &amp; Symptom Report</h1>
-          <p className="report-subtitle">
-            Select a date range to generate a structured summary of your cycles, symptoms, flow, mood, and notes to print or save as a PDF.
-          </p>
+        <section className="report-card report-hero-card report-no-print" aria-labelledby="doctor-report-heading">
+          <div className="report-header-block">
+            <span className="report-eyebrow">Clinical Summary · Print &amp; PDF Ready</span>
+            <h1 id="doctor-report-heading" className="report-heading">
+              Doctor-Ready Cycle &amp; Symptom Report
+            </h1>
+            <p className="report-subtitle">
+              Select a date range to generate a structured summary of your cycles, symptoms, flow, mood, and notes to print or save as a PDF.
+            </p>
+          </div>
 
           <form className="report-controls" onSubmit={handleGenerate}>
             <div className="report-field">
@@ -117,15 +101,17 @@ export default function DoctorReports() {
               />
             </div>
 
-            <button type="submit" className="report-btn-primary" disabled={loading}>
-              {loading ? 'Generating...' : 'Generate Report'}
-            </button>
-
-            {report && (
-              <button type="button" className="report-btn-secondary" onClick={handlePrint}>
-                Print / Save as PDF
+            <div className="report-control-actions">
+              <button type="submit" className="report-btn-primary" disabled={loading}>
+                {loading ? 'Generating...' : 'Generate Report'}
               </button>
-            )}
+
+              {report && (
+                <button type="button" className="report-btn-secondary" onClick={handlePrint}>
+                  Print / Save as PDF
+                </button>
+              )}
+            </div>
           </form>
 
           {error && (
@@ -135,19 +121,41 @@ export default function DoctorReports() {
           )}
         </section>
 
+        {loading && (
+          <section className="report-card report-status-card report-no-print" aria-live="polite">
+            <p className="report-status-title">Generating your clinical summary...</p>
+            <p className="report-muted">
+              Compiling your cycle dates, symptom frequencies, flow logs, and notes for the selected period.
+            </p>
+          </section>
+        )}
+
+        {!loading && !report && !error && (
+          <section className="report-card report-empty-card report-no-print" aria-label="Report overview">
+            <h2 className="report-section-title">What this report includes</h2>
+            <p className="report-muted">
+              Choose your preferred dates above and click <strong>Generate Report</strong> to compile cycle metrics, data completeness, symptom and mood frequencies, flow history, chronological daily records, and personal notes in a printer-friendly layout.
+            </p>
+          </section>
+        )}
+
         {report && (
           <>
             <section className="report-card">
-              <div className="report-meta-bar">
-                <span>
-                  <strong>Reporting Period:</strong> {report.metadata.startDate} to {report.metadata.endDate}
-                </span>
-                <span>
-                  <strong>Generated:</strong> {new Date(report.metadata.generatedAt).toLocaleDateString()}
-                </span>
+              <div className="report-doc-banner">
+                <div className="report-doc-brand">
+                  <span className="report-doc-tag">CycleWell Summary Document</span>
+                  <h2 className="report-section-title">Cycle Summary</h2>
+                </div>
+                <div className="report-meta-bar">
+                  <span>
+                    <strong>Reporting Period:</strong> {report.metadata.startDate} to {report.metadata.endDate}
+                  </span>
+                  <span>
+                    <strong>Generated:</strong> {new Date(report.metadata.generatedAt).toLocaleDateString()}
+                  </span>
+                </div>
               </div>
-
-              <h2 className="report-section-title">Cycle Summary</h2>
               <div className="report-metrics-grid">
                 <div className="report-metric-box">
                   <span className="report-metric-label">Recorded Cycles</span>
@@ -265,8 +273,8 @@ export default function DoctorReports() {
               <h2 className="report-section-title">Menstrual Flow History</h2>
               <div className="report-two-col">
                 {['spotting', 'light', 'medium', 'heavy'].map((level) => (
-                  <div key={level}>
-                    <strong>{level.charAt(0).toUpperCase() + level.slice(1)}:</strong>{' '}
+                  <div key={level} className="report-flow-box">
+                    <strong>{level.charAt(0).toUpperCase() + level.slice(1)}</strong>
                     <span className="report-muted">
                       {report.flowHistory[level].length > 0
                         ? report.flowHistory[level].join(', ')
@@ -339,7 +347,9 @@ export default function DoctorReports() {
             </section>
           </>
         )}
+        </div>
       </div>
-    </div>
+      <Footer />
+    </>
   );
 }

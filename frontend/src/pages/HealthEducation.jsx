@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import '../styles/HealthEducation.css';
 
 const SYMPTOMS = [
@@ -125,6 +127,18 @@ const MYTH_FACT_CARDS = [
   },
 ];
 
+const EDUCATION_HERO_IMAGE = {
+  src: null,
+  alt: 'Menstrual health and cycle literacy wellness guide',
+};
+
+const QUICK_SECTIONS = [
+  { href: '#symptom-library', label: 'Symptom Library' },
+  { href: '#cycle-education', label: 'Cycle Phases' },
+  { href: '#myth-fact', label: 'Myth vs Fact' },
+  { href: '#seek-help', label: 'When to Seek Help' },
+];
+
 export default function HealthEducation() {
   const [selectedSymptomId, setSelectedSymptomId] = useState(SYMPTOMS[0].id);
   const [revealedMyths, setRevealedMyths] = useState({});
@@ -137,53 +151,71 @@ export default function HealthEducation() {
   };
 
   return (
-    <div className="edu-page">
-      <div className="edu-container">
-        <header className="edu-nav">
-          <Link to="/dashboard" className="edu-brand">
-            <span className="edu-brand-dot" aria-hidden="true" />
-            <span>CycleWell</span>
-          </Link>
-
-          <nav className="edu-nav-links" aria-label="Main navigation">
-            <Link to="/dashboard" className="edu-nav-link">
-              Dashboard
-            </Link>
-            <Link to="/cycles" className="edu-nav-link">
-              Cycles
-            </Link>
-            <Link to="/daily-log" className="edu-nav-link">
-              Daily Log
-            </Link>
-            <Link to="/conditions" className="edu-nav-link">
-              Health Preferences
-            </Link>
-            <Link to="/health-education" className="edu-nav-link active">
-              Health Education
-            </Link>
-          </nav>
-        </header>
+    <>
+      <Navbar />
+      <div className="edu-page">
+        <div className="edu-container">
 
         <section className="edu-hero" aria-labelledby="edu-heading">
-          <span className="edu-eyebrow">Health Education</span>
-          <h1 id="edu-heading" className="edu-heading">
-            Is This Normal?
-          </h1>
-          <p className="edu-subtitle">
-            Understand your cycle, recognize common experiences, and know when to seek support.
-          </p>
-          <Link to="/dashboard" className="edu-back-link">
-            ← Back to Dashboard
-          </Link>
+          <div className="edu-hero-body">
+            <span className="edu-eyebrow">Health Education</span>
+            <h1 id="edu-heading" className="edu-heading">
+              Is This Normal?
+            </h1>
+            <p className="edu-subtitle">
+              Understand your cycle, recognize common experiences, and know when to seek support.
+            </p>
+
+            <div className="edu-hero-actions">
+              <Link to="/dashboard" className="edu-back-link">
+                ← Back to Dashboard
+              </Link>
+              <nav className="edu-section-nav" aria-label="Jump to education topic">
+                {QUICK_SECTIONS.map((sec) => (
+                  <a key={sec.href} href={sec.href} className="edu-section-jump">
+                    {sec.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
+          </div>
+
+          <div className="edu-hero-media-frame">
+            {EDUCATION_HERO_IMAGE.src ? (
+              <img
+                src={EDUCATION_HERO_IMAGE.src}
+                alt={EDUCATION_HERO_IMAGE.alt}
+                className="edu-hero-media-photo"
+              />
+            ) : (
+              <div
+                className="edu-hero-media-placeholder"
+                role="img"
+                aria-label="Educational wellness photograph placeholder"
+              >
+                <span className="edu-hero-media-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                    <circle cx="8.5" cy="10" r="1.4" />
+                    <path d="M21 15.5L16.2 11L11 16L8.2 13.5L3 18" />
+                  </svg>
+                </span>
+                <span className="edu-hero-media-label">Image coming soon</span>
+              </div>
+            )}
+          </div>
         </section>
 
-        <section className="edu-card" aria-labelledby="symptom-library-title">
-          <h2 id="symptom-library-title" className="edu-section-title">
-            Symptom Library
-          </h2>
-          <p className="edu-section-intro">
-            Select a symptom to learn how it can feel, when it may occur, general self-care ideas, and when to check in with a healthcare provider.
-          </p>
+        <section id="symptom-library" className="edu-card" aria-labelledby="symptom-library-title">
+          <div className="edu-card-head">
+            <span className="edu-eyebrow">Topic 01 · Interactive Guide</span>
+            <h2 id="symptom-library-title" className="edu-section-title">
+              Symptom Library
+            </h2>
+            <p className="edu-section-intro">
+              Select a symptom to learn how it can feel, when it may occur, general self-care ideas, and when to check in with a healthcare provider.
+            </p>
+          </div>
 
           <div className="edu-symptom-tabs" role="group" aria-label="Symptoms">
             {SYMPTOMS.map((symptom) => (
@@ -212,11 +244,11 @@ export default function HealthEducation() {
                 <span className="edu-detail-label">When it may occur</span>
                 <p className="edu-detail-text">{activeSymptom.timing}</p>
               </div>
-              <div className="edu-detail-box">
+              <div className="edu-detail-box edu-detail-box-sage">
                 <span className="edu-detail-label">General self-care</span>
                 <p className="edu-detail-text">{activeSymptom.selfCare}</p>
               </div>
-              <div className="edu-detail-box">
+              <div className="edu-detail-box edu-detail-box-blush">
                 <span className="edu-detail-label">When to seek medical advice</span>
                 <p className="edu-detail-text">{activeSymptom.seekAdvice}</p>
               </div>
@@ -224,18 +256,24 @@ export default function HealthEducation() {
           </div>
         </section>
 
-        <section className="edu-card" aria-labelledby="cycle-education-title">
-          <h2 id="cycle-education-title" className="edu-section-title">
-            Menstrual Cycle Education
-          </h2>
-          <p className="edu-section-intro">
-            A menstrual cycle is commonly described in four phases. Cycle lengths and day-to-day experiences vary widely from person to person and month to month.
-          </p>
+        <section id="cycle-education" className="edu-card" aria-labelledby="cycle-education-title">
+          <div className="edu-card-head">
+            <span className="edu-eyebrow">Topic 02 · Cycle Overview</span>
+            <h2 id="cycle-education-title" className="edu-section-title">
+              Menstrual Cycle Education
+            </h2>
+            <p className="edu-section-intro">
+              A menstrual cycle is commonly described in four phases. Cycle lengths and day-to-day experiences vary widely from person to person and month to month.
+            </p>
+          </div>
 
           <div className="edu-phases-grid">
-            {CYCLE_PHASES.map((phase) => (
+            {CYCLE_PHASES.map((phase, idx) => (
               <article key={phase.name} className="edu-phase-card">
-                <h3 className="edu-phase-title">{phase.name}</h3>
+                <div className="edu-phase-head">
+                  <span className="edu-phase-num">Phase 0{idx + 1}</span>
+                  <h3 className="edu-phase-title">{phase.name}</h3>
+                </div>
                 <p className="edu-detail-text">
                   <strong>Hormonal shifts:</strong> {phase.hormones}
                 </p>
@@ -247,13 +285,16 @@ export default function HealthEducation() {
           </div>
         </section>
 
-        <section className="edu-card" aria-labelledby="myth-fact-title">
-          <h2 id="myth-fact-title" className="edu-section-title">
-            Myth vs Fact
-          </h2>
-          <p className="edu-section-intro">
-            Click any card to reveal the evidence-conscious explanation.
-          </p>
+        <section id="myth-fact" className="edu-card" aria-labelledby="myth-fact-title">
+          <div className="edu-card-head">
+            <span className="edu-eyebrow">Topic 03 · Evidence Check</span>
+            <h2 id="myth-fact-title" className="edu-section-title">
+              Myth vs Fact
+            </h2>
+            <p className="edu-section-intro">
+              Click any card to reveal the evidence-conscious explanation.
+            </p>
+          </div>
 
           <div className="edu-myths-grid">
             {MYTH_FACT_CARDS.map((card) => {
@@ -262,15 +303,17 @@ export default function HealthEducation() {
                 <button
                   key={card.id}
                   type="button"
-                  className="edu-myth-card"
+                  className={`edu-myth-card${isRevealed ? ' revealed' : ''}`}
                   aria-expanded={isRevealed}
                   onClick={() => toggleMyth(card.id)}
                 >
-                  <span className="edu-myth-badge">Myth</span>
+                  <div className="edu-myth-top">
+                    <span className="edu-myth-badge">Myth</span>
+                    <span className="edu-myth-hint">
+                      {isRevealed ? 'Click to hide fact' : 'Click to reveal fact'}
+                    </span>
+                  </div>
                   <span className="edu-myth-statement">{card.myth}</span>
-                  <span className="edu-myth-hint">
-                    {isRevealed ? 'Click to hide fact' : 'Click to reveal fact'}
-                  </span>
                   {isRevealed && <p className="edu-fact-box">{card.fact}</p>}
                 </button>
               );
@@ -278,13 +321,16 @@ export default function HealthEducation() {
           </div>
         </section>
 
-        <section className="edu-card" aria-labelledby="seek-help-title">
-          <h2 id="seek-help-title" className="edu-section-title">
-            When to Seek Help
-          </h2>
-          <p className="edu-section-intro">
-            Knowing when to seek prompt care versus scheduling a routine check-in can help you get the right support.
-          </p>
+        <section id="seek-help" className="edu-card" aria-labelledby="seek-help-title">
+          <div className="edu-card-head">
+            <span className="edu-eyebrow">Topic 04 · Care Guidance</span>
+            <h2 id="seek-help-title" className="edu-section-title">
+              When to Seek Help
+            </h2>
+            <p className="edu-section-intro">
+              Knowing when to seek prompt care versus scheduling a routine check-in can help you get the right support.
+            </p>
+          </div>
 
           <div className="edu-help-grid">
             <div className="edu-help-box edu-help-urgent">
@@ -316,7 +362,9 @@ export default function HealthEducation() {
             This information is for general education only and does not diagnose any condition or replace personalized care from a qualified healthcare professional.
           </p>
         </section>
+        </div>
       </div>
-    </div>
+      <Footer />
+    </>
   );
 }

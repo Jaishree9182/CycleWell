@@ -1,0 +1,89 @@
+/* ==========================================================================
+   CYCLEWELL WELLNESS GUIDANCE PAGE
+   Dedicated route: /wellness-guidance
+   ========================================================================== */
+
+.wellness-page {
+  min-height: 100vh;
+  width: 100%;
+  font-family: var(--cw-font-sans, var(--font-family));
+  background-color: var(--cw-ivory-bg, #FFFAF7);
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(248, 220, 213, 0.25) 0%, transparent 45%),
+    radial-gradient(circle at 90% 88%, rgba(229, 237, 227, 0.3) 0%, transparent 46%);
+  padding: 2rem 1.5rem 3.5rem;
+  color: var(--cw-plum, #493744);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wellness-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.wellness-hero {
+  background-color: var(--cw-white, #FFFFFF);
+  border: 1px solid var(--cw-border, #F1E5E2);
+  border-radius: var(--cw-radius-card, 1.25rem);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--cw-shadow-hero);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.wellness-hero-body {
+  max-width: 620px;
+}
+
+.wellness-page-title {
+  font-family: var(--cw-font-display);
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--cw-plum, #493744);
+  margin-bottom: 0.4rem;
+}
+
+.wellness-page-subtitle {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--cw-plum-muted, #8A7880);
+  margin: 0;
+}
+
+.wellness-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 680px) {
+  .wellness-page {
+    padding: 1.25rem 1rem 2.5rem;
+  }
+
+  .wellness-hero {
+    padding: 1.4rem 1.35rem;
+  }
+
+  .wellness-page-title {
+    font-size: 1.88rem;
+  }
+
+  .wellness-hero-actions {
+    width: 100%;
+  }
+
+  .wellness-hero-actions .dashboard-action-primary,
+  .wellness-hero-actions .dashboard-action-secondary {
+    flex: 1 1 auto;
+  }
+}

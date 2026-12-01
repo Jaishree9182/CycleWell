@@ -7,12 +7,14 @@ import { ScoreProvider } from './context/ScoreContext';
 import ProtectedRoute from './routes/ProtectedRoute';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import LandingPage from './pages/LandingPage';
 import Dashboard from './pages/Dashboard';
 import Cycles from './pages/Cycles';
 import DailyLog from './pages/DailyLog';
 import HealthEducation from './pages/HealthEducation';
 import ConditionMode from './pages/ConditionMode';
 import DoctorReports from './pages/DoctorReports';
+import WellnessGuidance from './pages/WellnessGuidance';
 
 /**
  * Adapter wrapper for Shreya's Login page
@@ -82,11 +84,12 @@ function AppRoutes() {
         <Route path="/cycles" element={<Cycles />} />
         <Route path="/daily-log" element={<DailyLog />} />
         <Route path="/conditions" element={<ConditionMode />} />
+        <Route path="/wellness-guidance" element={<WellnessGuidance />} />
         <Route path="/health-education" element={<HealthEducation />} />
         <Route path="/doctor-reports" element={<DoctorReports />} />
       </Route>
 
-      {/* Root Redirection */}
+      {/* Public Landing & Auth Fallback at Root */}
       <Route
         path="/"
         element={
@@ -100,7 +103,7 @@ function AppRoutes() {
           ) : isAuthenticated ? (
             <Navigate to="/dashboard" replace />
           ) : (
-            <Navigate to="/login" replace />
+            <LandingPage />
           )
         }
       />
