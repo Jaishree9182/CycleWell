@@ -782,3 +782,70 @@
   line-height: 1.5;
   color: #5b3d4a;
 }
+
+/* CW-12 Seed Cycling Education */
+.guidance-seed-section {
+  background-color: #fffbfc;
+  border: 1px solid #f0dde5;
+  border-radius: 0.9rem;
+  padding: 1.05rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.guidance-seed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.guidance-seed-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #7c3a52;
+  background-color: #fdf2f6;
+  border: 1px solid #f5d8e3;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+}
+
+.guidance-seed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.guidance-seed-card {
+  background-color: #ffffff;
+  border: 1px solid #f2e4ea;
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.guidance-seed-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #3b1d2a;
+}
+
+.guidance-seed-safety {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #6b4c57;
+  background-color: #fdf7fa;
+  border-left: 3px solid #d84a75;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.4rem;
+}
+
+@media (max-width: 640px) {
+  .guidance-seed-grid {
+    grid-template-columns: 1fr;
+  }
+}
