@@ -405,3 +405,36 @@ export async function getLifestyleGuidance(token) {
 
   return handleResponse(response);
 }
+
+
+/* ==========================================================================
+   SMART REMINDERS API METHODS (/api/reminders)
+   ========================================================================== */
+
+export async function getReminders(token) {
+  const response = await fetch(`${API_BASE_URL}/api/reminders`, {
+    method: 'GET',
+    headers: getAuthHeaders(token),
+  });
+
+  return handleResponse(response);
+}
+
+export async function updateReminderPreferences(preferences, token) {
+  const response = await fetch(`${API_BASE_URL}/api/reminders/preferences`, {
+    method: 'PUT',
+    headers: getAuthHeaders(token),
+    body: JSON.stringify(preferences),
+  });
+
+  return handleResponse(response);
+}
+
+export async function dismissReminder(reminderId, token) {
+  const response = await fetch(`${API_BASE_URL}/api/reminders/${reminderId}/dismiss`, {
+    method: 'PATCH',
+    headers: getAuthHeaders(token),
+  });
+
+  return handleResponse(response);
+}
