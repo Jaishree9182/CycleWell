@@ -22,6 +22,18 @@ async function runTests() {
     assert.ok(typeof res.focusAreas.sleepRecovery === 'string', `${label}: sleepRecovery required`);
     assert.ok(typeof res.focusAreas.stress === 'string', `${label}: stress required`);
     assert.ok(Array.isArray(res.symptomSuggestions), `${label}: symptomSuggestions must be array`);
+    assert.ok(res.foodRecommendations && typeof res.foodRecommendations === 'object', `${label}: foodRecommendations required`);
+    assert.ok(typeof res.foodRecommendations.title === 'string' && res.foodRecommendations.title.length > 0, `${label}: foodRecommendations.title required`);
+    assert.ok(Array.isArray(res.foodRecommendations.foods) && res.foodRecommendations.foods.length > 0, `${label}: foodRecommendations.foods must be non-empty array`);
+    assert.ok(typeof res.foodRecommendations.nutritionalBenefits === 'string' && res.foodRecommendations.nutritionalBenefits.length > 0, `${label}: nutritionalBenefits required`);
+    assert.ok(typeof res.foodRecommendations.hydrationTip === 'string' && res.foodRecommendations.hydrationTip.length > 0, `${label}: hydrationTip required`);
+    assert.ok(typeof res.foodRecommendations.mealIdea === 'string' && res.foodRecommendations.mealIdea.length > 0, `${label}: mealIdea required`);
+
+    const foodText = JSON.stringify(res.foodRecommendations).toLowerCase();
+    for (const forbidden of ['treat pcos', 'cure', 'prevent disease', 'regulate hormones', 'supplement', 'detox', 'fasting']) {
+      assert.ok(!foodText.includes(forbidden), `${label}: foodRecommendations must not contain "${forbidden}"`);
+    }
+
     assert.strictEqual(res.disclaimer, EDUCATIONAL_DISCLAIMER, `${label}: disclaimer must match`);
   };
 
@@ -339,7 +351,57 @@ async function runTests() {
     console.log('✔ TC-17: Older ongoing cycle identified passed.');
   }
 
-  console.log('\nAll 17 Lifestyle Guidance Service Unit Tests passed!');
+  // 18. CW-11: Distinct foodRecommendations across all 4 estimated phases
+  {
+    const menstrual = await generateLifestyleGuidance({
+      currentDate: now,
+      mockData: {
+        user: { cycleSettings: { averageCycleLength: 28, averagePeriodLength: 5 } },
+        cycles: [{ startDate: daysAgo(1), isOngoing: true }],
+        logs: [],
+      },
+    });
+    const follicular = await generateLifestyleGuidance({
+      currentDate: now,
+      mockData: {
+        user: { cycleSettings: { averageCycleLength: 28, averagePeriodLength: 5 } },
+        cycles: [{ startDate: daysAgo(8), isOngoing: true }],
+        logs: [],
+      },
+    });
+    const ovulatory = await generateLifestyleGuidance({
+      currentDate: now,
+      mockData: {
+        user: { cycleSettings: { averageCycleLength: 28, averagePeriodLength: 5 } },
+        cycles: [{ startDate: daysAgo(13), isOngoing: true }],
+        logs: [],
+      },
+    });
+    const luteal = await generateLifestyleGuidance({
+      currentDate: now,
+      mockData: {
+        user: { cycleSettings: { averageCycleLength: 28, averagePeriodLength: 5 } },
+        cycles: [{ startDate: daysAgo(21), isOngoing: true }],
+        logs: [],
+      },
+    });
+
+    assertCommonShape(menstrual, 'TC18-menstrual');
+    assertCommonShape(follicular, 'TC18-follicular');
+    assertCommonShape(ovulatory, 'TC18-ovulatory');
+    assertCommonShape(luteal, 'TC18-luteal');
+
+    const titles = new Set([
+      menstrual.foodRecommendations.title,
+      follicular.foodRecommendations.title,
+      ovulatory.foodRecommendations.title,
+      luteal.foodRecommendations.title,
+    ]);
+    assert.strictEqual(titles.size, 4, 'TC18: All 4 phases must have distinct food recommendation titles');
+    console.log('✔ TC-18: All 4 estimated phases have distinct foodRecommendations passed.');
+  }
+
+  console.log('\nAll 18 Lifestyle Guidance Service Unit Tests passed!');
 }
 
 runTests().catch((err) => {

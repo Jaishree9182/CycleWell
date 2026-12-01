@@ -20,6 +20,10 @@ export default function LifestyleGuidance({
   const symptomSuggestions = Array.isArray(guidance?.symptomSuggestions)
     ? guidance.symptomSuggestions
     : [];
+  const foodRecommendations = guidance?.foodRecommendations || null;
+  const foodList = Array.isArray(foodRecommendations?.foods)
+    ? foodRecommendations.foods
+    : [];
   const disclaimer = guidance?.disclaimer;
 
   return (
@@ -84,6 +88,43 @@ export default function LifestyleGuidance({
               </div>
             ))}
           </div>
+
+          {foodRecommendations && (
+            <div className="guidance-food-section">
+              <h3 className="guidance-subheading">Food &amp; Nutrition Recommendations</h3>
+              {foodRecommendations.title && (
+                <p className="guidance-food-title">{foodRecommendations.title}</p>
+              )}
+
+              {foodList.length > 0 && (
+                <ul className="guidance-food-list" aria-label="Recommended foods">
+                  {foodList.map((food) => (
+                    <li key={food} className="guidance-food-chip">
+                      {food}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {foodRecommendations.nutritionalBenefits && (
+                <p className="guidance-food-detail">
+                  <strong>Nutritional benefits:</strong> {foodRecommendations.nutritionalBenefits}
+                </p>
+              )}
+
+              {foodRecommendations.hydrationTip && (
+                <p className="guidance-food-detail">
+                  <strong>Hydration tip:</strong> {foodRecommendations.hydrationTip}
+                </p>
+              )}
+
+              {foodRecommendations.mealIdea && (
+                <p className="guidance-food-detail">
+                  <strong>Simple meal idea:</strong> {foodRecommendations.mealIdea}
+                </p>
+              )}
+            </div>
+          )}
 
           {symptomSuggestions.length > 0 && (
             <div className="guidance-symptoms-section">

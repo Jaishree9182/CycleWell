@@ -742,3 +742,43 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* CW-11 Food & Nutrition Recommendations */
+.guidance-food-section {
+  background-color: #fff9fb;
+  border: 1px solid #f2dce5;
+  border-radius: 0.9rem;
+  padding: 1.05rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.guidance-food-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #b8375e;
+}
+
+.guidance-food-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.guidance-food-chip {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #3b1d2a;
+  background-color: #fdf2f6;
+  border: 1px solid #f5d8e3;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+}
+
+.guidance-food-detail {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #5b3d4a;
+}

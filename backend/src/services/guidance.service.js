@@ -102,6 +102,107 @@ const PHASE_GUIDANCE_MAP = {
   },
 };
 
+const FOOD_RECOMMENDATIONS_MAP = {
+  menstrual: {
+    title: 'Warm, Iron-Rich Comfort Foods',
+    foods: [
+      'Palak (spinach) and methi',
+      'Moong dal and masoor dal',
+      'Dates and raisins',
+      'Sesame seeds (til)',
+      'Warm vegetable khichdi',
+      'Citrus fruits like orange or amla',
+    ],
+    nutritionalBenefits:
+      'Provides dietary iron, plant protein, and vitamin C to support everyday energy and comfort during menstruation.',
+    hydrationTip:
+      'Sip warm water, ginger-infused water, or mild jeera water steadily throughout the day.',
+    mealIdea:
+      'Warm moong dal khichdi with sautéed palak and a side of plain curd (dahi).',
+  },
+  follicular: {
+    title: 'Fresh, Energizing Whole Foods',
+    foods: [
+      'Sprouted moong or chana',
+      'Oats and poha',
+      'Seasonal fruits like papaya and berries',
+      'Pumpkin seeds and almonds',
+      'Fresh curd (dahi) or buttermilk',
+      'Colorful vegetables like carrots and bell peppers',
+    ],
+    nutritionalBenefits:
+      'Offers fiber, B-vitamins, and steady complex carbohydrates to support daily energy.',
+    hydrationTip:
+      'Keep a bottle of plain water nearby and include hydrating foods like cucumber or chaas.',
+    mealIdea:
+      'Vegetable poha topped with roasted peanuts and a bowl of fresh fruit.',
+  },
+  ovulatory_window: {
+    title: 'Light, Fiber-Rich Balanced Meals',
+    foods: [
+      'Chickpeas (kabuli chana) and rajma',
+      'Whole wheat roti or brown rice',
+      'Cucumber, tomato, and leafy greens',
+      'Flaxseeds and walnuts',
+      'Fresh fruits like pomegranate and guava',
+    ],
+    nutritionalBenefits:
+      'Combines dietary fiber, antioxidants, and plant-based fats for balanced everyday nourishment.',
+    hydrationTip:
+      'Drink plenty of plain water or coconut water, especially if you are active.',
+    mealIdea:
+      'Chana and cucumber salad with whole wheat roti and a glass of lightly spiced buttermilk.',
+  },
+  luteal: {
+    title: 'Steady, Grounding Nourishment',
+    foods: [
+      'Sweet potato and roasted makhana',
+      'Whole grains like ragi, jowar, or oats',
+      'Bananas and soaked almonds',
+      'Lentils and kidney beans (rajma)',
+      'Sunflower seeds and peanuts',
+    ],
+    nutritionalBenefits:
+      'Supplies complex carbohydrates, magnesium-rich whole foods, and fiber to help keep energy steady.',
+    hydrationTip:
+      'Stay consistent with water intake and enjoy warm herbal infusions like chamomile or mint.',
+    mealIdea:
+      'Rajma chawal with a fresh kachumber salad, or warm oats with banana and soaked almonds.',
+  },
+  general_wellness: {
+    title: 'Balanced Everyday Wellness Foods',
+    foods: [
+      'Leafy greens (palak, amaranth)',
+      'Lentils, beans, and roasted chana',
+      'Whole grains (roti, rice, millets, oats)',
+      'Fresh curd (dahi)',
+      'Seasonal fruits, nuts, and seeds',
+    ],
+    nutritionalBenefits:
+      'Supports overall daily nutrition with a balanced mix of fiber, protein, and essential micronutrients.',
+    hydrationTip:
+      'Aim for regular sips of water across the day rather than waiting until you feel thirsty.',
+    mealIdea:
+      'A balanced thali with dal, seasonal sabzi, whole wheat roti, rice, and a small bowl of curd.',
+  },
+  extended_cycle: {
+    title: 'Gentle, Consistent Daily Nutrition',
+    foods: [
+      'Moong dal and chickpeas',
+      'Whole grains like millets, oats, or brown rice',
+      'Leafy greens and cooked vegetables',
+      'Plain curd (dahi)',
+      'Bananas, apples, and mixed nuts',
+    ],
+    nutritionalBenefits:
+      'Focuses on steady, accessible nourishment without relying on cycle-day-specific assumptions.',
+    hydrationTip:
+      'Keep hydration simple and consistent with plain water or lightly infused water.',
+    mealIdea:
+      'Soft vegetable dalia or dal-rice with lightly spiced sautéed vegetables and curd.',
+  },
+};
+
 const SYMPTOM_SUGGESTIONS_MAP = {
   cramps: {
     symptom: 'cramps',
@@ -353,6 +454,7 @@ async function generateLifestyleGuidance({ userId, currentDate = new Date(), moc
   });
 
   const template = PHASE_GUIDANCE_MAP[phaseKey] || PHASE_GUIDANCE_MAP.general_wellness;
+  const foodTemplate = FOOD_RECOMMENDATIONS_MAP[phaseKey] || FOOD_RECOMMENDATIONS_MAP.general_wellness;
   const focusAreas = { ...template.focusAreas };
 
   if (preferences.conditions.includes('SEVERE_PMS')) {
@@ -372,6 +474,10 @@ async function generateLifestyleGuidance({ userId, currentDate = new Date(), moc
       confidenceNote: template.confidenceNote,
     },
     focusAreas,
+    foodRecommendations: {
+      ...foodTemplate,
+      foods: [...foodTemplate.foods],
+    },
     symptomSuggestions,
     disclaimer: EDUCATIONAL_DISCLAIMER,
   };
