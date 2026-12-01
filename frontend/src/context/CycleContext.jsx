@@ -1,16 +1,24 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+} from 'react';
 import {
   getCycles as apiGetCycles,
   createCycle as apiCreateCycle,
   updateCycle as apiUpdateCycle,
   deleteCycle as apiDeleteCycle,
+  getCycleInsights as apiGetCycleInsights,
 } from '../services/api';
 import { useAuth } from './AuthContext';
 
 const CycleContext = createContext(null);
 
 export function CycleProvider({ children }) {
-  const { isAuthenticated, token } = useAuth();
+  const { isAuthenticated, token, user } = useAuth();
   const [cycles, setCycles] = useState([]);
   const [pagination, setPagination] = useState({
     totalCycles: 0,
@@ -22,6 +30,11 @@ export function CycleProvider({ children }) {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+
+  const [insights, setInsights] = useState(null);
+  const [insightsLoading, setInsightsLoading] = useState(false);
+  const [insightsError, setInsightsError] = useState(null);
+  const insightsInFlightRef = useRef(false);
 
   /**
    * Fetch cycles list from backend
@@ -53,7 +66,45 @@ export function CycleProvider({ children }) {
     [isAuthenticated, token]
   );
 
-  // Auto-fetch when user logs in or cycles state requires initial population
+  /**
+   * Fetch CW-17 cycle predictions and anomaly alerts for authenticated user
+   */
+  const fetchCycleInsights = useCallback(
+    async ({ force = false } = {}) => {
+      if (!isAuthenticated) {
+        setInsights(null);
+        setInsightsError(null);
+        setInsightsLoading(false);
+        return null;
+      }
+
+      if (insightsInFlightRef.current && !force) {
+        return null;
+      }
+
+      insightsInFlightRef.current = true;
+      setInsightsLoading(true);
+      setInsightsError(null);
+      try {
+        const response = await apiGetCycleInsights(token);
+        if (response && response.success) {
+          setInsights(response);
+          return response;
+        }
+        setInsights(null);
+        return null;
+      } catch (err) {
+        setInsightsError(err.message || 'Unable to load cycle insights.');
+        return null;
+      } finally {
+        insightsInFlightRef.current = false;
+        setInsightsLoading(false);
+      }
+    },
+    [isAuthenticated, token]
+  );
+
+  // Auto-fetch cycles when user authenticates or clears state on sign out
   useEffect(() => {
     if (isAuthenticated) {
       fetchCycles();
@@ -62,6 +113,21 @@ export function CycleProvider({ children }) {
       setError(null);
     }
   }, [isAuthenticated, fetchCycles]);
+
+  // Auto-fetch insights when authenticated or user cycle/health preferences change
+  const prefUpdatedAt = user?.healthPreferences?.updatedAt || '';
+  const prefStatus = user?.healthPreferences?.preferenceStatus || '';
+  const avgCycleSetting = user?.cycleSettings?.averageCycleLength ?? '';
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchCycleInsights({ force: true });
+    } else {
+      setInsights(null);
+      setInsightsError(null);
+      setInsightsLoading(false);
+    }
+  }, [isAuthenticated, fetchCycleInsights, prefUpdatedAt, prefStatus, avgCycleSetting]);
 
   /**
    * Create a new cycle
@@ -75,8 +141,7 @@ export function CycleProvider({ children }) {
         const response = await apiCreateCycle(cycleData, token);
         const newCycle = response?.data?.cycle;
         if (newCycle) {
-          // Re-fetch cycles to ensure calculated cycleLength and timeline ordering are fully synced
-          await fetchCycles();
+          await Promise.all([fetchCycles(), fetchCycleInsights({ force: true })]);
         }
         return newCycle;
       } catch (err) {
@@ -84,7 +149,7 @@ export function CycleProvider({ children }) {
         throw err;
       }
     },
-    [token, fetchCycles]
+    [token, fetchCycles, fetchCycleInsights]
   );
 
   /**
@@ -100,8 +165,7 @@ export function CycleProvider({ children }) {
         const response = await apiUpdateCycle(id, updates, token);
         const updatedCycle = response?.data?.cycle;
         if (updatedCycle) {
-          // Refresh list to maintain calculated days and active state across records
-          await fetchCycles();
+          await Promise.all([fetchCycles(), fetchCycleInsights({ force: true })]);
         }
         return updatedCycle;
       } catch (err) {
@@ -109,7 +173,7 @@ export function CycleProvider({ children }) {
         throw err;
       }
     },
-    [token, fetchCycles]
+    [token, fetchCycles, fetchCycleInsights]
   );
 
   /**
@@ -126,12 +190,13 @@ export function CycleProvider({ children }) {
           ...prev,
           totalCycles: Math.max(0, prev.totalCycles - 1),
         }));
+        await fetchCycleInsights({ force: true });
       } catch (err) {
         setError(err.message || 'Failed to delete cycle');
         throw err;
       }
     },
-    [token]
+    [token, fetchCycleInsights]
   );
 
   // Helper getter: current ongoing cycle if present
@@ -143,7 +208,11 @@ export function CycleProvider({ children }) {
     pagination,
     loading,
     error,
+    insights,
+    insightsLoading,
+    insightsError,
     fetchCycles,
+    fetchCycleInsights,
     createCycle: addCycle,
     updateCycle: editCycle,
     deleteCycle: removeCycle,

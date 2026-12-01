@@ -505,6 +505,110 @@
   color: var(--cw-plum-muted, #8A7880);
 }
 
+.dashboard-cycle-prediction {
+  background-color: var(--cw-ivory-bg, #FFFAF7);
+  border: 1px solid var(--cw-border, #F1E5E2);
+  border-radius: 0.95rem;
+  padding: 0.85rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dashboard-cycle-prediction-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.dashboard-cycle-prediction-text {
+  font-size: 0.855rem;
+  line-height: 1.48;
+  color: var(--cw-plum, #493744);
+  margin: 0;
+}
+
+.dashboard-confidence-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--cw-radius-pill, 9999px);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.dashboard-confidence-high {
+  background-color: var(--cw-sage, #E5EDE3);
+  color: var(--cw-sage-deep, #415942);
+  border: 1px solid var(--cw-sage-border, #D2DFCF);
+}
+
+.dashboard-confidence-moderate {
+  background-color: var(--cw-soft-blush, #FFF1EF);
+  color: var(--cw-plum, #493744);
+  border: 1px solid var(--cw-light-peach, #F8DCD5);
+}
+
+.dashboard-confidence-low {
+  background-color: var(--cw-light-peach, #F8DCD5);
+  color: var(--cw-error-text, #8F424A);
+  border: 1px solid var(--cw-dusty-rose, #D9A6A8);
+}
+
+.dashboard-confidence-paused {
+  background-color: var(--cw-white, #FFFFFF);
+  color: var(--cw-plum-muted, #8A7880);
+  border: 1px solid var(--cw-border, #F1E5E2);
+}
+
+.dashboard-cycle-anomaly {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.78rem 1rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--cw-light-peach, #F8DCD5);
+  background-color: var(--cw-soft-blush, #FFF1EF);
+}
+
+.dashboard-anomaly-info {
+  background-color: var(--cw-sage, #E5EDE3);
+  border-color: var(--cw-sage-border, #D2DFCF);
+}
+
+.dashboard-anomaly-attention {
+  background-color: var(--cw-soft-blush, #FFF1EF);
+  border-color: var(--cw-light-peach, #F8DCD5);
+}
+
+.dashboard-cycle-anomaly-text {
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--cw-plum, #493744);
+  flex: 1 1 200px;
+}
+
+.dashboard-cycle-anomaly-inline {
+  font-size: 0.83rem;
+  color: var(--cw-plum, #493744);
+  margin-bottom: 0.85rem;
+}
+
+.dashboard-inline-link {
+  color: var(--cw-rose-mauve, #B96F83);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dashboard-inline-link:hover {
+  color: var(--cw-plum, #493744);
+  text-decoration: underline;
+}
+
 /* ==========================================================================
    HEALTH PREFERENCES & WELLNESS GUIDANCE PREVIEW CARDS
    ========================================================================== */
