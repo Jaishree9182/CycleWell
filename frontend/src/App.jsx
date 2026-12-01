@@ -12,6 +12,7 @@ import Cycles from './pages/Cycles';
 import DailyLog from './pages/DailyLog';
 import HealthEducation from './pages/HealthEducation';
 import ConditionMode from './pages/ConditionMode';
+import DoctorReports from './pages/DoctorReports';
 
 /**
  * Adapter wrapper for Shreya's Login page
@@ -82,6 +83,7 @@ function AppRoutes() {
         <Route path="/daily-log" element={<DailyLog />} />
         <Route path="/conditions" element={<ConditionMode />} />
         <Route path="/health-education" element={<HealthEducation />} />
+        <Route path="/doctor-reports" element={<DoctorReports />} />
       </Route>
 
       {/* Root Redirection */}

@@ -438,3 +438,17 @@ export async function dismissReminder(reminderId, token) {
 
   return handleResponse(response);
 }
+
+/* ==========================================================================
+   DOCTOR REPORTS API METHODS (/api/reports)
+   ========================================================================== */
+
+export async function getDoctorReport({ startDate, endDate }, token) {
+  const params = new URLSearchParams({ startDate, endDate });
+  const response = await fetch(`${API_BASE_URL}/api/reports?${params.toString()}`, {
+    method: 'GET',
+    headers: getAuthHeaders(token),
+  });
+
+  return handleResponse(response);
+}

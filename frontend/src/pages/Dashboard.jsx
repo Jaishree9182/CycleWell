@@ -153,6 +153,9 @@ export default function Dashboard() {
             <Link to="/health-education" className="dashboard-nav-link">
               Health Education
             </Link>
+            <Link to="/doctor-reports" className="dashboard-nav-link">
+              Doctor Reports
+            </Link>
             <button
               type="button"
               className="dashboard-signout-btn"

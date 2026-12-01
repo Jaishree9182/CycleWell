@@ -7,6 +7,7 @@ const scoreRoutes = require('./routes/score.routes');
 const conditionRoutes = require('./routes/conditions.routes');
 const guidanceRoutes = require('./routes/guidance.routes');
 const reminderRoutes = require('./routes/reminder.routes');
+const reportRoutes = require('./routes/report.routes');
 
 const app = express();
 
@@ -35,5 +36,6 @@ app.use('/api/score', scoreRoutes);
 app.use('/api/conditions', conditionRoutes);
 app.use('/api/guidance', guidanceRoutes);
 app.use('/api/reminders', reminderRoutes);
+app.use('/api/reports', reportRoutes);
 
 module.exports = app;
