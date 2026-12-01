@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useCycles } from '../context/CycleContext';
 import { useScore } from '../context/ScoreContext';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import '../styles/Cycles.css';
 
 export default function Cycles() {
@@ -112,20 +113,10 @@ export default function Cycles() {
   };
 
   return (
-    <div className="app-page">
-      <div className="app-container">
-        {/* Navigation Bar */}
-        <header className="page-nav-bar">
-          <Link to="/dashboard" className="nav-brand">
-            <span style={{ color: '#d84a75' }}>●</span> CycleWell
-          </Link>
-          <nav className="nav-links">
-            <Link to="/dashboard" className="nav-link">Dashboard</Link>
-            <Link to="/cycles" className="nav-link active">Cycles</Link>
-            <Link to="/daily-log" className="nav-link">Daily Log</Link>
-            <Link to="/conditions" className="nav-link">Health</Link>
-          </nav>
-        </header>
+    <>
+      <Navbar />
+      <div className="app-page">
+        <div className="app-container">
 
         {/* Global / Context Error */}
         {contextError && <div className="alert-box alert-error">{contextError}</div>}
@@ -297,7 +288,9 @@ export default function Cycles() {
             ))
           )}
         </section>
+        </div>
       </div>
-    </div>
+      <Footer />
+    </>
   );
 }

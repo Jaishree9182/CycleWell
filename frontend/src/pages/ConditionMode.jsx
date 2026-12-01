@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getConditionPreferences, updateConditionPreferences } from '../services/api';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import '../styles/ConditionMode.css';
 
 const AVAILABLE_CONDITIONS = [
@@ -23,7 +25,7 @@ const AVAILABLE_CONDITIONS = [
 ];
 
 export default function ConditionMode() {
-  const { user, token, logout, refreshUser } = useAuth();
+  const { user, token, refreshUser } = useAuth();
   const navigate = useNavigate();
 
   const [selectedConditions, setSelectedConditions] = useState([]);
@@ -158,37 +160,19 @@ export default function ConditionMode() {
   };
 
   return (
-    <div className="condition-page">
-      <div className="condition-container">
-        {/* Navigation Bar */}
-        <header className="dashboard-nav">
-          <Link to="/dashboard" className="dashboard-brand">
-            <span className="dashboard-brand-dot" aria-hidden="true" />
-            <span>CycleWell</span>
-          </Link>
-
-          <nav className="dashboard-nav-links" aria-label="Main navigation">
-            <Link to="/dashboard" className="dashboard-nav-link">
-              Dashboard
-            </Link>
-            <Link to="/cycles" className="dashboard-nav-link">
-              Cycles
-            </Link>
-            <Link to="/daily-log" className="dashboard-nav-link">
-              Daily Log
-            </Link>
-            <Link to="/conditions" className="dashboard-nav-link active">
-              Health Preferences
-            </Link>
-            <button type="button" className="dashboard-signout-btn" onClick={logout}>
-              Sign Out
-            </button>
-          </nav>
-        </header>
+    <>
+      <Navbar />
+      <div className="condition-page">
+        <div className="condition-container">
 
         {/* Intro Card */}
         <section className="condition-intro-card" aria-labelledby="condition-title">
-          <span className="condition-eyebrow">Personalized Wellness</span>
+          <div className="condition-intro-top">
+            <span className="condition-eyebrow">Personalized Wellness</span>
+            <Link to="/wellness-guidance" className="condition-guidance-link">
+              View Wellness Guidance →
+            </Link>
+          </div>
           <h1 id="condition-title" className="condition-title">
             Your Health Preferences
           </h1>
@@ -207,29 +191,47 @@ export default function ConditionMode() {
         {/* Status Alerts */}
         {errorMessage && (
           <div className="condition-alert condition-alert-error" role="alert">
-            <span>⚠️</span>
+            <span className="condition-alert-icon" aria-hidden="true">!</span>
             <span>{errorMessage}</span>
           </div>
         )}
 
         {successMessage && (
           <div className="condition-alert condition-alert-success" role="status">
-            <span>✓</span>
-            <span>{successMessage}</span>
+            <div className="condition-alert-body">
+              <span className="condition-alert-icon" aria-hidden="true">✓</span>
+              <span>{successMessage}</span>
+            </div>
+            <Link to="/wellness-guidance" className="condition-alert-link">
+              Explore Guidance →
+            </Link>
           </div>
         )}
 
         {/* Selection Form */}
         <section className="condition-options-card" aria-labelledby="options-title">
-          <h2 id="options-title" className="condition-section-title">
-            Self-Reported Experiences
-          </h2>
+          <div className="condition-options-head">
+            <h2 id="options-title" className="condition-section-title">
+              Self-Reported Experiences
+            </h2>
+            <span className="condition-selection-state">
+              {preferenceStatus === 'SELECTED' && selectedConditions.length > 0
+                ? `${selectedConditions.length} selected`
+                : preferenceStatus === 'NONE'
+                ? 'None selected'
+                : preferenceStatus === 'PREFER_NOT_TO_SAY'
+                ? 'Prefer not to say'
+                : 'Not set yet'}
+            </span>
+          </div>
           <p className="condition-section-subtitle">
             Select any conditions that align with your experience, or choose an alternate option below.
           </p>
 
           {loading ? (
-            <p style={{ color: '#7b6a73', padding: '1rem 0' }}>Loading your preferences...</p>
+            <div className="condition-loading" aria-live="polite">
+              Loading your preferences...
+            </div>
           ) : (
             <form onSubmit={handleSave}>
               <div className="condition-grid">
@@ -252,7 +254,7 @@ export default function ConditionMode() {
                     >
                       <div className="condition-card-header">
                         <span className="condition-card-name">{cond.name}</span>
-                        <div className="condition-checkbox">
+                        <div className="condition-checkbox" aria-hidden="true">
                           {isChecked && '✓'}
                         </div>
                       </div>
@@ -264,7 +266,7 @@ export default function ConditionMode() {
 
               {/* Exclusive Options */}
               <div className="condition-exclusive-section">
-                <p className="condition-section-subtitle" style={{ marginBottom: '0.75rem' }}>
+                <p className="condition-section-subtitle condition-exclusive-subtitle">
                   Or choose one of the options below (mutually exclusive with the selections above):
                 </p>
 
@@ -311,7 +313,9 @@ export default function ConditionMode() {
             </form>
           )}
         </section>
+        </div>
       </div>
-    </div>
+      <Footer />
+    </>
   );
 }
