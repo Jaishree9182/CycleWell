@@ -9,6 +9,11 @@
  *   or unavailable/unestimated phases NEVER infer or highlight a phase-assigned seed pair.
  */
 
+import flaxSeedsImg from '../assets/seeds/flax-seeds.jpg';
+import pumpkinSeedsImg from '../assets/seeds/pumpkin-seeds.jpg';
+import sesameSeedsImg from '../assets/seeds/sesame-seeds.jpg';
+import sunflowerSeedsImg from '../assets/seeds/sunflower-seeds.jpg';
+
 export const SEED_CYCLING_DISCLAIMER =
   'Optional wellness practice: Seed cycling is a traditional food-based habit and is not clinically proven to balance hormones or treat menstrual conditions. Enjoy seeds as everyday nourishing foods if suitable for you, and avoid any seeds if you have allergies or dietary restrictions.';
 
@@ -26,7 +31,7 @@ export const PHASE_ONE_SEEDS = [
       'Rich in dietary fiber, plant-based omega-3 fats (ALA), and dietary lignans.',
     preparationTips:
       'Grind whole flax seeds shortly before eating for easier digestion, then stir into warm oatmeal, yogurt/curd (dahi), smoothies, or roti dough.',
-    imageSrc: null,
+    imageSrc: flaxSeedsImg,
     imageAlt: 'Flax Seeds (Alsi)',
   },
   {
@@ -42,7 +47,7 @@ export const PHASE_ONE_SEEDS = [
       'Provides zinc, magnesium, plant-based iron, protein, and unsaturated fatty acids.',
     preparationTips:
       'Enjoy raw or lightly dry-roasted on low heat. Sprinkle over salads, soups, poha, or warm porridge, or blend into a gentle seed butter.',
-    imageSrc: null,
+    imageSrc: pumpkinSeedsImg,
     imageAlt: 'Pumpkin Seeds (Kaddu ke Beej)',
   },
 ];
@@ -61,7 +66,7 @@ export const PHASE_TWO_SEEDS = [
       'Supplies calcium, iron, trace minerals, dietary fiber, and healthy unsaturated fats.',
     preparationTips:
       'Lightly toast until fragrant, grind into chutneys or dressings, or whisk 1 tablespoon of tahini into warm grain bowls and vegetables.',
-    imageSrc: null,
+    imageSrc: sesameSeedsImg,
     imageAlt: 'Sesame Seeds (Til)',
   },
   {
@@ -77,7 +82,7 @@ export const PHASE_TWO_SEEDS = [
       'Good source of vitamin E, selenium, folate, magnesium, and balanced plant fats.',
     preparationTips:
       'Choose raw or gently roasted unsalted kernels. Mix into yogurt bowls, trail mixes, porridge, or use as a toasted topping on roasted dishes.',
-    imageSrc: null,
+    imageSrc: sunflowerSeedsImg,
     imageAlt: 'Sunflower Seeds (Surajmukhi Beej)',
   },
 ];

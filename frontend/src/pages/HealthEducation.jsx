@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import educationHeroImage from '../assets/editorial/health-education-hero.jpg';
 import '../styles/HealthEducation.css';
 
 const SYMPTOMS = [
@@ -128,8 +129,8 @@ const MYTH_FACT_CARDS = [
 ];
 
 const EDUCATION_HERO_IMAGE = {
-  src: null,
-  alt: 'Menstrual health and cycle literacy wellness guide',
+  src: educationHeroImage,
+  alt: 'Open ivory wellness journal with a pen beside a warm cup of chamomile tea, sage eucalyptus sprigs, and blush roses in morning sunlight',
 };
 
 const QUICK_SECTIONS = [
@@ -181,28 +182,12 @@ export default function HealthEducation() {
           </div>
 
           <div className="edu-hero-media-frame">
-            {EDUCATION_HERO_IMAGE.src ? (
-              <img
-                src={EDUCATION_HERO_IMAGE.src}
-                alt={EDUCATION_HERO_IMAGE.alt}
-                className="edu-hero-media-photo"
-              />
-            ) : (
-              <div
-                className="edu-hero-media-placeholder"
-                role="img"
-                aria-label="Educational wellness photograph placeholder"
-              >
-                <span className="edu-hero-media-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="3" y="5" width="18" height="14" rx="2.5" />
-                    <circle cx="8.5" cy="10" r="1.4" />
-                    <path d="M21 15.5L16.2 11L11 16L8.2 13.5L3 18" />
-                  </svg>
-                </span>
-                <span className="edu-hero-media-label">Image coming soon</span>
-              </div>
-            )}
+            <img
+              src={EDUCATION_HERO_IMAGE.src}
+              alt={EDUCATION_HERO_IMAGE.alt}
+              className="edu-hero-media-photo"
+              decoding="async"
+            />
           </div>
         </section>
 

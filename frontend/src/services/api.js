@@ -221,6 +221,20 @@ export async function deleteCycle(id, token) {
   return handleResponse(response);
 }
 
+/**
+ * Retrieve cycle predictions, pattern stats, and non-diagnostic anomaly alerts
+ * @param {string} [token]
+ * @returns {Promise<{ success: boolean, prediction: object, anomalies: Array, summaryStats: object, disclaimer: string }>}
+ */
+export async function getCycleInsights(token) {
+  const response = await fetch(`${API_BASE_URL}/api/cycles/insights`, {
+    method: 'GET',
+    headers: getAuthHeaders(token),
+  });
+
+  return handleResponse(response);
+}
+
 /* ==========================================================================
    DAILY LOG API METHODS (/api/logs)
    ========================================================================== */

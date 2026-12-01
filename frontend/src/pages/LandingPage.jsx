@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar';
 import SectionHeader from '../components/SectionHeader';
 import FeatureCard from '../components/FeatureCard';
 import Footer from '../components/Footer';
+import philosophyImage from '../assets/editorial/cyclewell-philosophy.jpg';
 import '../styles/LandingPage.css';
 
 const FEATURES = [
@@ -83,8 +84,8 @@ const FEATURES = [
 ];
 
 const PHILOSOPHY_IMAGE = {
-  src: null,
-  alt: 'CycleWell mindful hormonal wellness journal',
+  src: philosophyImage,
+  alt: 'CycleWell cream wellness journal with rose-gold pen beside a ceramic cup of herbal tea, pink lotus flower, and eucalyptus leaves',
 };
 
 const STEPS = [
@@ -248,30 +249,13 @@ export default function LandingPage() {
 
               <aside className="cw-philosophy-card cw-philosophy-card-side">
                 <div className="cw-philosophy-media-frame">
-                  {PHILOSOPHY_IMAGE.src ? (
-                    <img
-                      src={PHILOSOPHY_IMAGE.src}
-                      alt={PHILOSOPHY_IMAGE.alt}
-                      className="cw-philosophy-media-photo"
-                    />
-                  ) : (
-                    <div
-                      className="cw-philosophy-media-placeholder"
-                      role="img"
-                      aria-label="Wellness philosophy photograph placeholder"
-                    >
-                      <span className="cw-philosophy-media-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                          <rect x="3" y="5" width="18" height="14" rx="2.5" />
-                          <circle cx="8.5" cy="10" r="1.4" />
-                          <path d="M21 15.5L16.2 11L11 16L8.2 13.5L3 18" />
-                        </svg>
-                      </span>
-                      <span className="cw-philosophy-media-label">
-                        Editorial photograph coming soon
-                      </span>
-                    </div>
-                  )}
+                  <img
+                    src={PHILOSOPHY_IMAGE.src}
+                    alt={PHILOSOPHY_IMAGE.alt}
+                    className="cw-philosophy-media-photo"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
 
                 <h3 className="cw-philosophy-side-title">What guides CycleWell</h3>

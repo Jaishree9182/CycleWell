@@ -10,6 +10,12 @@ import Footer from '../components/Footer';
 import SmartReminders from '../components/SmartReminders';
 import SeedCyclingShowcase from '../components/SeedCyclingShowcase';
 import { resolveSeedRecommendation } from '../utils/seedRecommendations';
+import {
+  formatUtcDate,
+  formatDaysRemaining,
+  getConfidenceMeta,
+  selectDashboardHighlightAnomaly,
+} from '../utils/cycleInsights';
 import '../styles/Dashboard.css';
 
 function formatDate(dateValue) {
@@ -54,6 +60,9 @@ export default function Dashboard() {
     activeCycle,
     loading: cyclesLoading,
     error: cyclesError,
+    insights,
+    insightsLoading,
+    insightsError,
   } = useCycles();
   const {
     logs,
@@ -173,6 +182,10 @@ export default function Dashboard() {
       }),
     [guidance, activeCycle, cyclesLoading, user]
   );
+
+  const cyclePrediction = insights?.prediction || null;
+  const predictionConfidenceMeta = getConfidenceMeta(cyclePrediction?.confidence);
+  const highlightAnomaly = selectDashboardHighlightAnomaly(insights?.anomalies);
 
   return (
     <>
@@ -455,6 +468,47 @@ export default function Dashboard() {
                       </span>
                     </div>
                   )}
+
+                  {!insightsLoading && !insightsError && cyclePrediction && (
+                    <div className="dashboard-cycle-prediction">
+                      <div className="dashboard-cycle-prediction-head">
+                        <span className="dashboard-metric-label">Next Period Estimate</span>
+                        <span className={`dashboard-confidence-pill dashboard-confidence-${predictionConfidenceMeta.tone}`}>
+                          {predictionConfidenceMeta.label}
+                        </span>
+                      </div>
+                      {cyclePrediction.available ? (
+                        <p className="dashboard-cycle-prediction-text">
+                          <strong>{formatUtcDate(cyclePrediction.predictedNextStart)}</strong>
+                          {cyclePrediction.estimatedWindow
+                            ? ` (${formatUtcDate(cyclePrediction.estimatedWindow.startDate, { year: undefined })} – ${formatUtcDate(cyclePrediction.estimatedWindow.endDate, { year: undefined })})`
+                            : ''}
+                          {cyclePrediction.daysUntilNextStart !== null
+                            ? ` · ${formatDaysRemaining(cyclePrediction.daysUntilNextStart)}`
+                            : ''}
+                        </p>
+                      ) : (
+                        <p className="dashboard-cycle-prediction-text">
+                          {cyclePrediction.note}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {!insightsLoading && !insightsError && highlightAnomaly && (
+                    <div
+                      className={`dashboard-cycle-anomaly dashboard-anomaly-${
+                        highlightAnomaly.severity === 'attention' ? 'attention' : 'info'
+                      }`}
+                    >
+                      <span className="dashboard-cycle-anomaly-text">
+                        <strong>{highlightAnomaly.title}:</strong> Review recent pattern details on Cycles.
+                      </span>
+                      <Link to="/cycles" className="dashboard-section-link">
+                        View Cycles →
+                      </Link>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -464,6 +518,14 @@ export default function Dashboard() {
                   <p className="dashboard-empty-text">
                     Start tracking a cycle to see your start date, current cycle day, and period duration here.
                   </p>
+                  {!insightsLoading && !insightsError && highlightAnomaly && (
+                    <p className="dashboard-cycle-anomaly-inline">
+                      <strong>{highlightAnomaly.title}</strong> —{' '}
+                      <Link to="/cycles" className="dashboard-inline-link">
+                        Review on Cycles →
+                      </Link>
+                    </p>
+                  )}
                   <Link to="/cycles" className="dashboard-action-secondary">
                     Start a Cycle
                   </Link>

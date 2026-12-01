@@ -4,7 +4,7 @@ import '../styles/SeedCyclingShowcase.css';
 
 /**
  * Shared 4-card Seed Cycling showcase rendered identically on Dashboard and Wellness Guidance.
- * Reserves large 4:3 image placeholder containers ready for future local seed photographs.
+ * Renders 4:3 local seed photographs inside responsive image frames with graceful placeholder fallback.
  */
 export default function SeedCyclingShowcase({
   seedRecommendation,
@@ -135,13 +135,15 @@ export default function SeedCyclingShowcase({
                   data-seed-id={seed.id}
                   data-recommended={seed.isRecommended ? 'true' : 'false'}
                 >
-                  {/* 4:3 Image Container Ready for Local Photograph */}
+                  {/* 4:3 Local Seed Photograph Frame */}
                   <div className="seed-image-frame">
                     {seed.imageSrc ? (
                       <img
                         src={seed.imageSrc}
                         alt={seed.imageAlt || seed.fullName}
                         className="seed-image-photo"
+                        loading="lazy"
+                        decoding="async"
                       />
                     ) : (
                       <div
